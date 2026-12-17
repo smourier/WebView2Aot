@@ -3,5 +3,5 @@ namespace WebView2;
 
 public static partial class Constants
 {
-    public const string CORE_WEBVIEW_TARGET_PRODUCT_VERSION = @"158.0.4370.26";
+    public const string CORE_WEBVIEW_TARGET_PRODUCT_VERSION = @"159.0.4402.50";
 }
