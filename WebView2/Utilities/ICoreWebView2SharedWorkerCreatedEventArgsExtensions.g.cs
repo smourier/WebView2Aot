@@ -11,7 +11,7 @@ public static partial class ICoreWebView2SharedWorkerCreatedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Worker(out ICoreWebView2SharedWorker value).ThrowOnError();
+                instance.get_Worker(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2SharedWorker>(value) : null;
             }
         }

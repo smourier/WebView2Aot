@@ -10,15 +10,15 @@ public partial interface ICoreWebView2PermissionRequestedEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PermissionKind(ref COREWEBVIEW2_PERMISSION_KIND permissionKind);
+    HRESULT get_PermissionKind(out COREWEBVIEW2_PERMISSION_KIND permissionKind);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsUserInitiated(ref BOOL isUserInitiated);
+    HRESULT get_IsUserInitiated(out BOOL isUserInitiated);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_State(ref COREWEBVIEW2_PERMISSION_STATE state);
+    HRESULT get_State(out COREWEBVIEW2_PERMISSION_STATE state);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

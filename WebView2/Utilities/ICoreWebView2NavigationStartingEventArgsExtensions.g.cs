@@ -11,7 +11,7 @@ public static partial class ICoreWebView2NavigationStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Uri(out PWSTR value).ThrowOnError();
+                instance.get_Uri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -22,8 +22,7 @@ public static partial class ICoreWebView2NavigationStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsUserInitiated(ref value).ThrowOnError();
+                instance.get_IsUserInitiated(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -34,8 +33,7 @@ public static partial class ICoreWebView2NavigationStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsRedirected(ref value).ThrowOnError();
+                instance.get_IsRedirected(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -46,7 +44,7 @@ public static partial class ICoreWebView2NavigationStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_RequestHeaders(out ICoreWebView2HttpRequestHeaders value).ThrowOnError();
+                instance.get_RequestHeaders(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2HttpRequestHeaders>(value) : null;
             }
         }
@@ -57,8 +55,7 @@ public static partial class ICoreWebView2NavigationStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Cancel(ref value).ThrowOnError();
+                instance.get_Cancel(out var value).ThrowOnError();
                 return value;
             }
 
@@ -76,8 +73,7 @@ public static partial class ICoreWebView2NavigationStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                ulong value = default;
-                instance.get_NavigationId(ref value).ThrowOnError();
+                instance.get_NavigationId(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -92,7 +88,7 @@ public static partial class ICoreWebView2NavigationStartingEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2NavigationStartingEventArgs2>(instance) is not { } typed)
                     return default;
 
-                typed.get_AdditionalAllowedFrameAncestors(out PWSTR value).ThrowOnError();
+                typed.get_AdditionalAllowedFrameAncestors(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -118,8 +114,7 @@ public static partial class ICoreWebView2NavigationStartingEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2NavigationStartingEventArgs3>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_NAVIGATION_KIND value = default;
-                typed.get_NavigationKind(ref value).ThrowOnError();
+                typed.get_NavigationKind(out var value).ThrowOnError();
                 return value;
             }
         }

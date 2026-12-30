@@ -10,7 +10,7 @@ public partial interface ICoreWebView2CustomSchemeRegistration
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_TreatAsSecure(ref BOOL treatAsSecure);
+    HRESULT get_TreatAsSecure(out BOOL treatAsSecure);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -26,7 +26,7 @@ public partial interface ICoreWebView2CustomSchemeRegistration
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasAuthorityComponent(ref BOOL hasAuthorityComponent);
+    HRESULT get_HasAuthorityComponent(out BOOL hasAuthorityComponent);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

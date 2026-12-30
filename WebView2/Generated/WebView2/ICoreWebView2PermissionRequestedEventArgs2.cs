@@ -6,7 +6,7 @@ public partial interface ICoreWebView2PermissionRequestedEventArgs2 : ICoreWebVi
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Handled(ref BOOL value);
+    HRESULT get_Handled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

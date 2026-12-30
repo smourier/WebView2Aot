@@ -11,8 +11,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PRINT_ORIENTATION value = default;
-                instance.get_Orientation(ref value).ThrowOnError();
+                instance.get_Orientation(out var value).ThrowOnError();
                 return value;
             }
 
@@ -30,8 +29,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_ScaleFactor(ref value).ThrowOnError();
+                instance.get_ScaleFactor(out var value).ThrowOnError();
                 return value;
             }
 
@@ -49,8 +47,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_PageWidth(ref value).ThrowOnError();
+                instance.get_PageWidth(out var value).ThrowOnError();
                 return value;
             }
 
@@ -68,8 +65,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_PageHeight(ref value).ThrowOnError();
+                instance.get_PageHeight(out var value).ThrowOnError();
                 return value;
             }
 
@@ -87,8 +83,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_MarginTop(ref value).ThrowOnError();
+                instance.get_MarginTop(out var value).ThrowOnError();
                 return value;
             }
 
@@ -106,8 +101,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_MarginBottom(ref value).ThrowOnError();
+                instance.get_MarginBottom(out var value).ThrowOnError();
                 return value;
             }
 
@@ -125,8 +119,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_MarginLeft(ref value).ThrowOnError();
+                instance.get_MarginLeft(out var value).ThrowOnError();
                 return value;
             }
 
@@ -144,8 +137,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_MarginRight(ref value).ThrowOnError();
+                instance.get_MarginRight(out var value).ThrowOnError();
                 return value;
             }
 
@@ -163,8 +155,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldPrintBackgrounds(ref value).ThrowOnError();
+                instance.get_ShouldPrintBackgrounds(out var value).ThrowOnError();
                 return value;
             }
 
@@ -182,8 +173,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldPrintSelectionOnly(ref value).ThrowOnError();
+                instance.get_ShouldPrintSelectionOnly(out var value).ThrowOnError();
                 return value;
             }
 
@@ -201,8 +191,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldPrintHeaderAndFooter(ref value).ThrowOnError();
+                instance.get_ShouldPrintHeaderAndFooter(out var value).ThrowOnError();
                 return value;
             }
 
@@ -220,7 +209,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_HeaderTitle(out PWSTR value).ThrowOnError();
+                instance.get_HeaderTitle(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -239,7 +228,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_FooterUri(out PWSTR value).ThrowOnError();
+                instance.get_FooterUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -262,7 +251,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PrintSettings2>(instance) is not { } typed)
                     return default;
 
-                typed.get_PageRanges(out PWSTR value).ThrowOnError();
+                typed.get_PageRanges(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -288,8 +277,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PrintSettings2>(instance) is not { } typed)
                     return default;
 
-                int value = default;
-                typed.get_PagesPerSide(ref value).ThrowOnError();
+                typed.get_PagesPerSide(out var value).ThrowOnError();
                 return value;
             }
 
@@ -314,8 +302,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PrintSettings2>(instance) is not { } typed)
                     return default;
 
-                int value = default;
-                typed.get_Copies(ref value).ThrowOnError();
+                typed.get_Copies(out var value).ThrowOnError();
                 return value;
             }
 
@@ -340,8 +327,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PrintSettings2>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_PRINT_COLLATION value = default;
-                typed.get_Collation(ref value).ThrowOnError();
+                typed.get_Collation(out var value).ThrowOnError();
                 return value;
             }
 
@@ -366,8 +352,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PrintSettings2>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_PRINT_COLOR_MODE value = default;
-                typed.get_ColorMode(ref value).ThrowOnError();
+                typed.get_ColorMode(out var value).ThrowOnError();
                 return value;
             }
 
@@ -392,8 +377,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PrintSettings2>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_PRINT_DUPLEX value = default;
-                typed.get_Duplex(ref value).ThrowOnError();
+                typed.get_Duplex(out var value).ThrowOnError();
                 return value;
             }
 
@@ -418,8 +402,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PrintSettings2>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_PRINT_MEDIA_SIZE value = default;
-                typed.get_MediaSize(ref value).ThrowOnError();
+                typed.get_MediaSize(out var value).ThrowOnError();
                 return value;
             }
 
@@ -444,7 +427,7 @@ public static partial class ICoreWebView2PrintSettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PrintSettings2>(instance) is not { } typed)
                     return default;
 
-                typed.get_PrinterName(out PWSTR value).ThrowOnError();
+                typed.get_PrinterName(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 

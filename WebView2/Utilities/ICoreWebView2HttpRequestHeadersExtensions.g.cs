@@ -9,7 +9,7 @@ public static partial class ICoreWebView2HttpRequestHeadersExtensions
 
         string? value;
         using var nameStr = new DirectN.Extensions.Utilities.Pwstr(name);
-        instance.GetHeader(nameStr, out PWSTR valueNative).ThrowOnError();
+        instance.GetHeader(nameStr, out var valueNative).ThrowOnError();
         value = valueNative.ToStringAndDispose();
         return value;
     }
@@ -20,7 +20,7 @@ public static partial class ICoreWebView2HttpRequestHeadersExtensions
 
         IComObject<ICoreWebView2HttpHeadersCollectionIterator>? value;
         using var nameStr = new DirectN.Extensions.Utilities.Pwstr(name);
-        instance.GetHeaders(nameStr, out ICoreWebView2HttpHeadersCollectionIterator valueNative).ThrowOnError();
+        instance.GetHeaders(nameStr, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2HttpHeadersCollectionIterator>(valueNative) : null;
         return value;
     }
@@ -31,8 +31,7 @@ public static partial class ICoreWebView2HttpRequestHeadersExtensions
 
         bool value;
         using var nameStr = new DirectN.Extensions.Utilities.Pwstr(name);
-        var valueNative = BOOL.FALSE;
-        instance.Contains(nameStr, ref valueNative).ThrowOnError();
+        instance.Contains(nameStr, out var valueNative).ThrowOnError();
         value = valueNative;
         return value;
     }
@@ -59,7 +58,7 @@ public static partial class ICoreWebView2HttpRequestHeadersExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2HttpHeadersCollectionIterator>? value;
-        instance.GetIterator(out ICoreWebView2HttpHeadersCollectionIterator valueNative).ThrowOnError();
+        instance.GetIterator(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2HttpHeadersCollectionIterator>(valueNative) : null;
         return value;
     }

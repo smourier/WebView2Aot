@@ -6,7 +6,7 @@ public partial interface ICoreWebView2EnvironmentOptions3
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsCustomCrashReportingEnabled(ref BOOL value);
+    HRESULT get_IsCustomCrashReportingEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

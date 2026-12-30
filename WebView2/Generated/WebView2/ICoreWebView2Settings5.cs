@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Settings5 : ICoreWebView2Settings4
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsPinchZoomEnabled(ref BOOL value);
+    HRESULT get_IsPinchZoomEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

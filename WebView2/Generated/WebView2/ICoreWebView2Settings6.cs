@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Settings6 : ICoreWebView2Settings5
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsSwipeNavigationEnabled(ref BOOL value);
+    HRESULT get_IsSwipeNavigationEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

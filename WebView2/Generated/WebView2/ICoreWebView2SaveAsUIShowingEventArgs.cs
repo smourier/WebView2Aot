@@ -14,7 +14,7 @@ public partial interface ICoreWebView2SaveAsUIShowingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Cancel(ref BOOL value);
+    HRESULT get_Cancel(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -22,7 +22,7 @@ public partial interface ICoreWebView2SaveAsUIShowingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_SuppressDefaultDialog(ref BOOL value);
+    HRESULT get_SuppressDefaultDialog(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -42,7 +42,7 @@ public partial interface ICoreWebView2SaveAsUIShowingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AllowReplace(ref BOOL value);
+    HRESULT get_AllowReplace(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -50,5 +50,5 @@ public partial interface ICoreWebView2SaveAsUIShowingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Kind(ref COREWEBVIEW2_SAVE_AS_KIND value);
+    HRESULT get_Kind(out COREWEBVIEW2_SAVE_AS_KIND value);
 }

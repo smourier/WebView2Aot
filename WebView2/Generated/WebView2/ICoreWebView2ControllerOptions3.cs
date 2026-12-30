@@ -6,7 +6,7 @@ public partial interface ICoreWebView2ControllerOptions3 : ICoreWebView2Controll
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_DefaultBackgroundColor(ref COREWEBVIEW2_COLOR value);
+    HRESULT get_DefaultBackgroundColor(out COREWEBVIEW2_COLOR value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

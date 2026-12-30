@@ -11,7 +11,7 @@ public static partial class ICoreWebView2DedicatedWorkerCreatedEventArgsExtensio
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_OriginalSourceFrameInfo(out ICoreWebView2FrameInfo value).ThrowOnError();
+                instance.get_OriginalSourceFrameInfo(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2FrameInfo>(value) : null;
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2DedicatedWorkerCreatedEventArgsExtensio
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Worker(out ICoreWebView2DedicatedWorker value).ThrowOnError();
+                instance.get_Worker(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2DedicatedWorker>(value) : null;
             }
         }

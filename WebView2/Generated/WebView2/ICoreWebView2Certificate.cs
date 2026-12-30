@@ -14,11 +14,11 @@ public partial interface ICoreWebView2Certificate
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ValidFrom(ref double value);
+    HRESULT get_ValidFrom(out double value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ValidTo(ref double value);
+    HRESULT get_ValidTo(out double value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

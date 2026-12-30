@@ -11,7 +11,7 @@ public static partial class ICoreWebView2ControllerOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ProfileName(out PWSTR value).ThrowOnError();
+                instance.get_ProfileName(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -30,8 +30,7 @@ public static partial class ICoreWebView2ControllerOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsInPrivateModeEnabled(ref value).ThrowOnError();
+                instance.get_IsInPrivateModeEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -53,7 +52,7 @@ public static partial class ICoreWebView2ControllerOptionsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ControllerOptions2>(instance) is not { } typed)
                     return default;
 
-                typed.get_ScriptLocale(out PWSTR value).ThrowOnError();
+                typed.get_ScriptLocale(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -79,8 +78,7 @@ public static partial class ICoreWebView2ControllerOptionsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ControllerOptions3>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_COLOR value = default;
-                typed.get_DefaultBackgroundColor(ref value).ThrowOnError();
+                typed.get_DefaultBackgroundColor(out var value).ThrowOnError();
                 return value;
             }
 
@@ -105,8 +103,7 @@ public static partial class ICoreWebView2ControllerOptionsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ControllerOptions4>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_AllowHostInputProcessing(ref value).ThrowOnError();
+                typed.get_AllowHostInputProcessing(out var value).ThrowOnError();
                 return value;
             }
 

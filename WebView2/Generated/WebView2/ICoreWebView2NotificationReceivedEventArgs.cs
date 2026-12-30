@@ -18,7 +18,7 @@ public partial interface ICoreWebView2NotificationReceivedEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Handled(ref BOOL value);
+    HRESULT get_Handled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

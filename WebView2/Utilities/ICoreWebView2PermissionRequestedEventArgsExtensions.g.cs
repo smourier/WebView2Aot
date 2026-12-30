@@ -8,7 +8,7 @@ public static partial class ICoreWebView2PermissionRequestedEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2PermissionRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Uri(out PWSTR value).ThrowOnError();
+                instance.get_Uri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,8 +34,7 @@ public static partial class ICoreWebView2PermissionRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PERMISSION_KIND value = default;
-                instance.get_PermissionKind(ref value).ThrowOnError();
+                instance.get_PermissionKind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -46,8 +45,7 @@ public static partial class ICoreWebView2PermissionRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsUserInitiated(ref value).ThrowOnError();
+                instance.get_IsUserInitiated(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -58,8 +56,7 @@ public static partial class ICoreWebView2PermissionRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PERMISSION_STATE value = default;
-                instance.get_State(ref value).ThrowOnError();
+                instance.get_State(out var value).ThrowOnError();
                 return value;
             }
 
@@ -81,8 +78,7 @@ public static partial class ICoreWebView2PermissionRequestedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PermissionRequestedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_Handled(ref value).ThrowOnError();
+                typed.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -107,8 +103,7 @@ public static partial class ICoreWebView2PermissionRequestedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2PermissionRequestedEventArgs3>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_SavesInProfile(ref value).ThrowOnError();
+                typed.get_SavesInProfile(out var value).ThrowOnError();
                 return value;
             }
 

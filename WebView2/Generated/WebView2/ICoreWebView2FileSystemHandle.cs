@@ -6,7 +6,7 @@ public partial interface ICoreWebView2FileSystemHandle
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Kind(ref COREWEBVIEW2_FILE_SYSTEM_HANDLE_KIND value);
+    HRESULT get_Kind(out COREWEBVIEW2_FILE_SYSTEM_HANDLE_KIND value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,5 +14,5 @@ public partial interface ICoreWebView2FileSystemHandle
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Permission(ref COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION value);
+    HRESULT get_Permission(out COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION value);
 }

@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Settings7 : ICoreWebView2Settings6
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HiddenPdfToolbarItems(ref COREWEBVIEW2_PDF_TOOLBAR_ITEMS value);
+    HRESULT get_HiddenPdfToolbarItems(out COREWEBVIEW2_PDF_TOOLBAR_ITEMS value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

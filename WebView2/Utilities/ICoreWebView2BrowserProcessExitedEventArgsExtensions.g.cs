@@ -11,8 +11,7 @@ public static partial class ICoreWebView2BrowserProcessExitedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_BROWSER_PROCESS_EXIT_KIND value = default;
-                instance.get_BrowserProcessExitKind(ref value).ThrowOnError();
+                instance.get_BrowserProcessExitKind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2BrowserProcessExitedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_BrowserProcessId(ref value).ThrowOnError();
+                instance.get_BrowserProcessId(out var value).ThrowOnError();
                 return value;
             }
         }

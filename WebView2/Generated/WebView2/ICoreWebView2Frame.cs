@@ -34,5 +34,5 @@ public partial interface ICoreWebView2Frame
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT IsDestroyed(ref BOOL destroyed);
+    HRESULT IsDestroyed(out BOOL destroyed);
 }

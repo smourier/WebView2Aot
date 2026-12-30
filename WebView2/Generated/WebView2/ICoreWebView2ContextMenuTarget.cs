@@ -6,15 +6,15 @@ public partial interface ICoreWebView2ContextMenuTarget
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Kind(ref COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND value);
+    HRESULT get_Kind(out COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsEditable(ref BOOL value);
+    HRESULT get_IsEditable(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsRequestedForMainFrame(ref BOOL value);
+    HRESULT get_IsRequestedForMainFrame(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -26,7 +26,7 @@ public partial interface ICoreWebView2ContextMenuTarget
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasLinkUri(ref BOOL value);
+    HRESULT get_HasLinkUri(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -34,7 +34,7 @@ public partial interface ICoreWebView2ContextMenuTarget
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasLinkText(ref BOOL value);
+    HRESULT get_HasLinkText(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -42,7 +42,7 @@ public partial interface ICoreWebView2ContextMenuTarget
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasSourceUri(ref BOOL value);
+    HRESULT get_HasSourceUri(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -50,7 +50,7 @@ public partial interface ICoreWebView2ContextMenuTarget
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasSelection(ref BOOL value);
+    HRESULT get_HasSelection(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

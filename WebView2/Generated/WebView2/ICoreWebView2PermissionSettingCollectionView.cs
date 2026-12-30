@@ -10,5 +10,5 @@ public partial interface ICoreWebView2PermissionSettingCollectionView
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Count(ref uint value);
+    HRESULT get_Count(out uint value);
 }

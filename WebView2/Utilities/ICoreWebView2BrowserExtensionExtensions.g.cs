@@ -63,7 +63,7 @@ public static partial class ICoreWebView2BrowserExtensionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Id(out PWSTR value).ThrowOnError();
+                instance.get_Id(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -74,7 +74,7 @@ public static partial class ICoreWebView2BrowserExtensionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Name(out PWSTR value).ThrowOnError();
+                instance.get_Name(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -85,8 +85,7 @@ public static partial class ICoreWebView2BrowserExtensionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsEnabled(ref value).ThrowOnError();
+                instance.get_IsEnabled(out var value).ThrowOnError();
                 return value;
             }
         }

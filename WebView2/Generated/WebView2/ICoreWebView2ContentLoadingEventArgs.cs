@@ -6,9 +6,9 @@ public partial interface ICoreWebView2ContentLoadingEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsErrorPage(ref BOOL value);
+    HRESULT get_IsErrorPage(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_NavigationId(ref ulong value);
+    HRESULT get_NavigationId(out ulong value);
 }

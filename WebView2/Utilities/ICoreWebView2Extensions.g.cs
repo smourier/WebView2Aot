@@ -170,7 +170,7 @@ public static partial class ICoreWebView2Extensions
 
         IComObject<ICoreWebView2DevToolsProtocolEventReceiver>? receiver;
         using var eventNameStr = new DirectN.Extensions.Utilities.Pwstr(eventName);
-        instance.GetDevToolsProtocolEventReceiver(eventNameStr, out ICoreWebView2DevToolsProtocolEventReceiver receiverNative).ThrowOnError();
+        instance.GetDevToolsProtocolEventReceiver(eventNameStr, out var receiverNative).ThrowOnError();
         receiver = receiverNative != null ? new ComObject<ICoreWebView2DevToolsProtocolEventReceiver>(receiverNative) : null;
         return receiver;
     }
@@ -716,7 +716,7 @@ public static partial class ICoreWebView2Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Settings(out ICoreWebView2Settings value).ThrowOnError();
+                instance.get_Settings(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2Settings>(value) : null;
             }
         }
@@ -727,7 +727,7 @@ public static partial class ICoreWebView2Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Source(out PWSTR value).ThrowOnError();
+                instance.get_Source(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -738,8 +738,7 @@ public static partial class ICoreWebView2Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_BrowserProcessId(ref value).ThrowOnError();
+                instance.get_BrowserProcessId(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -750,8 +749,7 @@ public static partial class ICoreWebView2Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_CanGoBack(ref value).ThrowOnError();
+                instance.get_CanGoBack(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -762,8 +760,7 @@ public static partial class ICoreWebView2Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_CanGoForward(ref value).ThrowOnError();
+                instance.get_CanGoForward(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -774,7 +771,7 @@ public static partial class ICoreWebView2Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_DocumentTitle(out PWSTR value).ThrowOnError();
+                instance.get_DocumentTitle(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -785,8 +782,7 @@ public static partial class ICoreWebView2Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ContainsFullScreenElement(ref value).ThrowOnError();
+                instance.get_ContainsFullScreenElement(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -801,7 +797,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_2>(instance) is not { } typed)
                     return default;
 
-                typed.get_CookieManager(out ICoreWebView2CookieManager value).ThrowOnError();
+                typed.get_CookieManager(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2CookieManager>(value) : null;
             }
         }
@@ -816,7 +812,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_2>(instance) is not { } typed)
                     return default;
 
-                typed.get_Environment(out ICoreWebView2Environment value).ThrowOnError();
+                typed.get_Environment(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2Environment>(value) : null;
             }
         }
@@ -831,8 +827,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_3>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsSuspended(ref value).ThrowOnError();
+                typed.get_IsSuspended(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -847,8 +842,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_8>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsMuted(ref value).ThrowOnError();
+                typed.get_IsMuted(out var value).ThrowOnError();
                 return value;
             }
 
@@ -873,8 +867,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_8>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsDocumentPlayingAudio(ref value).ThrowOnError();
+                typed.get_IsDocumentPlayingAudio(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -889,8 +882,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_9>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsDefaultDownloadDialogOpen(ref value).ThrowOnError();
+                typed.get_IsDefaultDownloadDialogOpen(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -905,8 +897,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_9>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT value = default;
-                typed.get_DefaultDownloadDialogCornerAlignment(ref value).ThrowOnError();
+                typed.get_DefaultDownloadDialogCornerAlignment(out var value).ThrowOnError();
                 return value;
             }
 
@@ -931,8 +922,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_9>(instance) is not { } typed)
                     return default;
 
-                POINT value = default;
-                typed.get_DefaultDownloadDialogMargin(ref value).ThrowOnError();
+                typed.get_DefaultDownloadDialogMargin(out var value).ThrowOnError();
                 return value;
             }
 
@@ -957,7 +947,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_12>(instance) is not { } typed)
                     return default;
 
-                typed.get_StatusBarText(out PWSTR value).ThrowOnError();
+                typed.get_StatusBarText(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -972,7 +962,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_13>(instance) is not { } typed)
                     return default;
 
-                typed.get_Profile(out ICoreWebView2Profile value).ThrowOnError();
+                typed.get_Profile(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2Profile>(value) : null;
             }
         }
@@ -987,7 +977,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_15>(instance) is not { } typed)
                     return default;
 
-                typed.get_FaviconUri(out PWSTR value).ThrowOnError();
+                typed.get_FaviconUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -1002,8 +992,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_19>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL value = default;
-                typed.get_MemoryUsageTargetLevel(ref value).ThrowOnError();
+                typed.get_MemoryUsageTargetLevel(out var value).ThrowOnError();
                 return value;
             }
 
@@ -1028,8 +1017,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_20>(instance) is not { } typed)
                     return default;
 
-                uint value = default;
-                typed.get_FrameId(ref value).ThrowOnError();
+                typed.get_FrameId(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -1044,7 +1032,7 @@ public static partial class ICoreWebView2Extensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2_28>(instance) is not { } typed)
                     return default;
 
-                typed.get_Find(out ICoreWebView2Find value).ThrowOnError();
+                typed.get_Find(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2Find>(value) : null;
             }
         }

@@ -11,7 +11,7 @@ public static partial class ICoreWebView2ServiceWorkerRegistrationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ActiveServiceWorker(out ICoreWebView2ServiceWorker value).ThrowOnError();
+                instance.get_ActiveServiceWorker(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ServiceWorker>(value) : null;
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2ServiceWorkerRegistrationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Origin(out PWSTR value).ThrowOnError();
+                instance.get_Origin(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -33,7 +33,7 @@ public static partial class ICoreWebView2ServiceWorkerRegistrationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ScopeUri(out PWSTR value).ThrowOnError();
+                instance.get_ScopeUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -44,7 +44,7 @@ public static partial class ICoreWebView2ServiceWorkerRegistrationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_TopLevelOrigin(out PWSTR value).ThrowOnError();
+                instance.get_TopLevelOrigin(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }

@@ -18,7 +18,7 @@ public partial interface ICoreWebView2WebResourceResponse
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_StatusCode(ref int statusCode);
+    HRESULT get_StatusCode(out int statusCode);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

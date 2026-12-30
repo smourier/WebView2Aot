@@ -11,8 +11,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND value = default;
-                instance.get_Kind(ref value).ThrowOnError();
+                instance.get_Kind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsEditable(ref value).ThrowOnError();
+                instance.get_IsEditable(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -35,8 +33,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsRequestedForMainFrame(ref value).ThrowOnError();
+                instance.get_IsRequestedForMainFrame(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -47,7 +44,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_PageUri(out PWSTR value).ThrowOnError();
+                instance.get_PageUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -58,7 +55,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_FrameUri(out PWSTR value).ThrowOnError();
+                instance.get_FrameUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -69,8 +66,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasLinkUri(ref value).ThrowOnError();
+                instance.get_HasLinkUri(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -81,7 +77,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_LinkUri(out PWSTR value).ThrowOnError();
+                instance.get_LinkUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -92,8 +88,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasLinkText(ref value).ThrowOnError();
+                instance.get_HasLinkText(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -104,7 +99,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_LinkText(out PWSTR value).ThrowOnError();
+                instance.get_LinkText(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -115,8 +110,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasSourceUri(ref value).ThrowOnError();
+                instance.get_HasSourceUri(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -127,7 +121,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_SourceUri(out PWSTR value).ThrowOnError();
+                instance.get_SourceUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -138,8 +132,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasSelection(ref value).ThrowOnError();
+                instance.get_HasSelection(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -150,7 +143,7 @@ public static partial class ICoreWebView2ContextMenuTargetExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_SelectionText(out PWSTR value).ThrowOnError();
+                instance.get_SelectionText(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }

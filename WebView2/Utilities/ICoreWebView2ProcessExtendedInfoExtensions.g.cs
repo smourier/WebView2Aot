@@ -11,7 +11,7 @@ public static partial class ICoreWebView2ProcessExtendedInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ProcessInfo(out ICoreWebView2ProcessInfo value).ThrowOnError();
+                instance.get_ProcessInfo(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ProcessInfo>(value) : null;
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2ProcessExtendedInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_AssociatedFrameInfos(out ICoreWebView2FrameInfoCollection value).ThrowOnError();
+                instance.get_AssociatedFrameInfos(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2FrameInfoCollection>(value) : null;
             }
         }

@@ -11,7 +11,7 @@ public static partial class ICoreWebView2WebResourceResponseReceivedEventArgsExt
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Request(out ICoreWebView2WebResourceRequest value).ThrowOnError();
+                instance.get_Request(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2WebResourceRequest>(value) : null;
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2WebResourceResponseReceivedEventArgsExt
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Response(out ICoreWebView2WebResourceResponseView value).ThrowOnError();
+                instance.get_Response(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2WebResourceResponseView>(value) : null;
             }
         }

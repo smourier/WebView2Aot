@@ -11,7 +11,7 @@ public static partial class ICoreWebView2ServiceWorkerActivatedEventArgsExtensio
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ActiveServiceWorker(out ICoreWebView2ServiceWorker value).ThrowOnError();
+                instance.get_ActiveServiceWorker(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ServiceWorker>(value) : null;
             }
         }

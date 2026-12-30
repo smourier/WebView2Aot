@@ -8,7 +8,7 @@ public static partial class ICoreWebView2ExecuteScriptResultExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         var valueNative = BOOL.FALSE;
-        var hr = instance.TryGetResultAsString(out PWSTR stringResultNative, ref valueNative).ThrowOnError(throwOnError);
+        var hr = instance.TryGetResultAsString(out var stringResultNative, ref valueNative).ThrowOnError(throwOnError);
         stringResult = stringResultNative.ToStringAndDispose();
         value = valueNative;
         return hr;
@@ -24,8 +24,7 @@ public static partial class ICoreWebView2ExecuteScriptResultExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Succeeded(ref value).ThrowOnError();
+                instance.get_Succeeded(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -36,7 +35,7 @@ public static partial class ICoreWebView2ExecuteScriptResultExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ResultAsJson(out PWSTR value).ThrowOnError();
+                instance.get_ResultAsJson(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -47,7 +46,7 @@ public static partial class ICoreWebView2ExecuteScriptResultExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Exception(out ICoreWebView2ScriptException value).ThrowOnError();
+                instance.get_Exception(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ScriptException>(value) : null;
             }
         }

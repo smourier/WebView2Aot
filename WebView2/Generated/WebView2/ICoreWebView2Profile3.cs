@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Profile3 : ICoreWebView2Profile2
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PreferredTrackingPreventionLevel(ref COREWEBVIEW2_TRACKING_PREVENTION_LEVEL value);
+    HRESULT get_PreferredTrackingPreventionLevel(out COREWEBVIEW2_TRACKING_PREVENTION_LEVEL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

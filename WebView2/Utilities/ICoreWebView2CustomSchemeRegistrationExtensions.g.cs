@@ -11,7 +11,7 @@ public static partial class ICoreWebView2CustomSchemeRegistrationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_SchemeName(out PWSTR value).ThrowOnError();
+                instance.get_SchemeName(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -22,8 +22,7 @@ public static partial class ICoreWebView2CustomSchemeRegistrationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_TreatAsSecure(ref value).ThrowOnError();
+                instance.get_TreatAsSecure(out var value).ThrowOnError();
                 return value;
             }
 
@@ -41,8 +40,7 @@ public static partial class ICoreWebView2CustomSchemeRegistrationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasAuthorityComponent(ref value).ThrowOnError();
+                instance.get_HasAuthorityComponent(out var value).ThrowOnError();
                 return value;
             }
 

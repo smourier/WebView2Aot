@@ -15,7 +15,7 @@ public static partial class ICoreWebView2ScriptDialogOpeningEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -32,7 +32,7 @@ public static partial class ICoreWebView2ScriptDialogOpeningEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Uri(out PWSTR value).ThrowOnError();
+                instance.get_Uri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -43,8 +43,7 @@ public static partial class ICoreWebView2ScriptDialogOpeningEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_SCRIPT_DIALOG_KIND value = default;
-                instance.get_Kind(ref value).ThrowOnError();
+                instance.get_Kind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -55,7 +54,7 @@ public static partial class ICoreWebView2ScriptDialogOpeningEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Message(out PWSTR value).ThrowOnError();
+                instance.get_Message(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -66,7 +65,7 @@ public static partial class ICoreWebView2ScriptDialogOpeningEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_DefaultText(out PWSTR value).ThrowOnError();
+                instance.get_DefaultText(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -77,7 +76,7 @@ public static partial class ICoreWebView2ScriptDialogOpeningEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ResultText(out PWSTR value).ThrowOnError();
+                instance.get_ResultText(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 

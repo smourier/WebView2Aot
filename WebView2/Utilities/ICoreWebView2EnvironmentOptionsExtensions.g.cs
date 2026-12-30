@@ -11,7 +11,7 @@ public static partial class ICoreWebView2EnvironmentOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_AdditionalBrowserArguments(out PWSTR value).ThrowOnError();
+                instance.get_AdditionalBrowserArguments(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -30,7 +30,7 @@ public static partial class ICoreWebView2EnvironmentOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Language(out PWSTR value).ThrowOnError();
+                instance.get_Language(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -49,7 +49,7 @@ public static partial class ICoreWebView2EnvironmentOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_TargetCompatibleBrowserVersion(out PWSTR value).ThrowOnError();
+                instance.get_TargetCompatibleBrowserVersion(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -68,8 +68,7 @@ public static partial class ICoreWebView2EnvironmentOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_AllowSingleSignOnUsingOSPrimaryAccount(ref value).ThrowOnError();
+                instance.get_AllowSingleSignOnUsingOSPrimaryAccount(out var value).ThrowOnError();
                 return value;
             }
 

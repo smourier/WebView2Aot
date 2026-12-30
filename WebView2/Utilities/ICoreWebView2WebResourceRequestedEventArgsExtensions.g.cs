@@ -8,7 +8,7 @@ public static partial class ICoreWebView2WebResourceRequestedEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2WebResourceRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Request(out ICoreWebView2WebResourceRequest value).ThrowOnError();
+                instance.get_Request(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2WebResourceRequest>(value) : null;
             }
         }
@@ -34,7 +34,7 @@ public static partial class ICoreWebView2WebResourceRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Response(out ICoreWebView2WebResourceResponse value).ThrowOnError();
+                instance.get_Response(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2WebResourceResponse>(value) : null;
             }
 
@@ -52,8 +52,7 @@ public static partial class ICoreWebView2WebResourceRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_WEB_RESOURCE_CONTEXT value = default;
-                instance.get_ResourceContext(ref value).ThrowOnError();
+                instance.get_ResourceContext(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -68,8 +67,7 @@ public static partial class ICoreWebView2WebResourceRequestedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2WebResourceRequestedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS value = default;
-                typed.get_RequestedSourceKind(ref value).ThrowOnError();
+                typed.get_RequestedSourceKind(out var value).ThrowOnError();
                 return value;
             }
         }

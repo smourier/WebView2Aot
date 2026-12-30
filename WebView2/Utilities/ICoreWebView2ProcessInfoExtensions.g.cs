@@ -11,8 +11,7 @@ public static partial class ICoreWebView2ProcessInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_ProcessId(ref value).ThrowOnError();
+                instance.get_ProcessId(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2ProcessInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PROCESS_KIND value = default;
-                instance.get_Kind(ref value).ThrowOnError();
+                instance.get_Kind(out var value).ThrowOnError();
                 return value;
             }
         }

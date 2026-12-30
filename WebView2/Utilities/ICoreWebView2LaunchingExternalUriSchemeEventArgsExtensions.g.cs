@@ -8,7 +8,7 @@ public static partial class ICoreWebView2LaunchingExternalUriSchemeEventArgsExte
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? value;
-        instance.GetDeferral(out ICoreWebView2Deferral valueNative).ThrowOnError();
+        instance.GetDeferral(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2Deferral>(valueNative) : null;
         return value;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2LaunchingExternalUriSchemeEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Uri(out PWSTR value).ThrowOnError();
+                instance.get_Uri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,7 +34,7 @@ public static partial class ICoreWebView2LaunchingExternalUriSchemeEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_InitiatingOrigin(out PWSTR value).ThrowOnError();
+                instance.get_InitiatingOrigin(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -45,8 +45,7 @@ public static partial class ICoreWebView2LaunchingExternalUriSchemeEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsUserInitiated(ref value).ThrowOnError();
+                instance.get_IsUserInitiated(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -57,8 +56,7 @@ public static partial class ICoreWebView2LaunchingExternalUriSchemeEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Cancel(ref value).ThrowOnError();
+                instance.get_Cancel(out var value).ThrowOnError();
                 return value;
             }
 

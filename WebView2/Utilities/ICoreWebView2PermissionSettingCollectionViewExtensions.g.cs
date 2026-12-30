@@ -8,7 +8,7 @@ public static partial class ICoreWebView2PermissionSettingCollectionViewExtensio
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2PermissionSetting>? permissionSetting;
-        instance.GetValueAtIndex(index, out ICoreWebView2PermissionSetting permissionSettingNative).ThrowOnError();
+        instance.GetValueAtIndex(index, out var permissionSettingNative).ThrowOnError();
         permissionSetting = permissionSettingNative != null ? new ComObject<ICoreWebView2PermissionSetting>(permissionSettingNative) : null;
         return permissionSetting;
     }
@@ -18,11 +18,10 @@ public static partial class ICoreWebView2PermissionSettingCollectionViewExtensio
         ArgumentNullException.ThrowIfNull(instance);
 
         var list = new List<IComObject<ICoreWebView2PermissionSetting>>();
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            instance.GetValueAtIndex((uint)i, out ICoreWebView2PermissionSetting itemNative).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var itemNative).ThrowOnError();
             var item = (itemNative != null ? new ComObject<ICoreWebView2PermissionSetting>(itemNative) : null)!;
             list.Add(item);
         }
@@ -35,11 +34,10 @@ public static partial class ICoreWebView2PermissionSettingCollectionViewExtensio
         ArgumentNullException.ThrowIfNull(instance);
         ArgumentNullException.ThrowIfNull(action);
 
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            instance.GetValueAtIndex((uint)i, out ICoreWebView2PermissionSetting itemNative).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var itemNative).ThrowOnError();
             var item = (itemNative != null ? new ComObject<ICoreWebView2PermissionSetting>(itemNative) : null)!;
             try
             {
@@ -66,8 +64,7 @@ public static partial class ICoreWebView2PermissionSettingCollectionViewExtensio
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Count(ref value).ThrowOnError();
+                instance.get_Count(out var value).ThrowOnError();
                 return value;
             }
         }

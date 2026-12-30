@@ -8,7 +8,7 @@ public static partial class ICoreWebView2ContextMenuRequestedEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2ContextMenuRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_MenuItems(out ICoreWebView2ContextMenuItemCollection value).ThrowOnError();
+                instance.get_MenuItems(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ContextMenuItemCollection>(value) : null;
             }
         }
@@ -34,7 +34,7 @@ public static partial class ICoreWebView2ContextMenuRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ContextMenuTarget(out ICoreWebView2ContextMenuTarget value).ThrowOnError();
+                instance.get_ContextMenuTarget(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ContextMenuTarget>(value) : null;
             }
         }
@@ -45,8 +45,7 @@ public static partial class ICoreWebView2ContextMenuRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                POINT value = default;
-                instance.get_Location(ref value).ThrowOnError();
+                instance.get_Location(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -57,8 +56,7 @@ public static partial class ICoreWebView2ContextMenuRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_SelectedCommandId(ref value).ThrowOnError();
+                instance.get_SelectedCommandId(out var value).ThrowOnError();
                 return value;
             }
 
@@ -76,8 +74,7 @@ public static partial class ICoreWebView2ContextMenuRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Handled(ref value).ThrowOnError();
+                instance.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 

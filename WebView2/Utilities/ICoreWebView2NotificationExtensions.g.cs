@@ -38,7 +38,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Body(out PWSTR value).ThrowOnError();
+                instance.get_Body(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -49,8 +49,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_TEXT_DIRECTION_KIND value = default;
-                instance.get_Direction(ref value).ThrowOnError();
+                instance.get_Direction(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -61,7 +60,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Language(out PWSTR value).ThrowOnError();
+                instance.get_Language(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -72,7 +71,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Tag(out PWSTR value).ThrowOnError();
+                instance.get_Tag(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -83,7 +82,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_IconUri(out PWSTR value).ThrowOnError();
+                instance.get_IconUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -94,7 +93,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Title(out PWSTR value).ThrowOnError();
+                instance.get_Title(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -105,7 +104,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_BadgeUri(out PWSTR value).ThrowOnError();
+                instance.get_BadgeUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -116,7 +115,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_BodyImageUri(out PWSTR value).ThrowOnError();
+                instance.get_BodyImageUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -127,8 +126,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldRenotify(ref value).ThrowOnError();
+                instance.get_ShouldRenotify(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -139,8 +137,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_RequiresInteraction(ref value).ThrowOnError();
+                instance.get_RequiresInteraction(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -151,8 +148,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsSilent(ref value).ThrowOnError();
+                instance.get_IsSilent(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -163,8 +159,7 @@ public static partial class ICoreWebView2NotificationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_Timestamp(ref value).ThrowOnError();
+                instance.get_Timestamp(out var value).ThrowOnError();
                 return value;
             }
         }

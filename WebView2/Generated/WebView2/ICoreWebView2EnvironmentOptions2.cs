@@ -6,7 +6,7 @@ public partial interface ICoreWebView2EnvironmentOptions2
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ExclusiveUserDataFolderAccess(ref BOOL value);
+    HRESULT get_ExclusiveUserDataFolderAccess(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

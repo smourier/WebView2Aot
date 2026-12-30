@@ -47,8 +47,7 @@ public static partial class ICoreWebView2ControllerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsVisible(ref value).ThrowOnError();
+                instance.get_IsVisible(out var value).ThrowOnError();
                 return value;
             }
 
@@ -66,8 +65,7 @@ public static partial class ICoreWebView2ControllerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                RECT value = default;
-                instance.get_Bounds(ref value).ThrowOnError();
+                instance.get_Bounds(out var value).ThrowOnError();
                 return value;
             }
 
@@ -85,8 +83,7 @@ public static partial class ICoreWebView2ControllerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_ZoomFactor(ref value).ThrowOnError();
+                instance.get_ZoomFactor(out var value).ThrowOnError();
                 return value;
             }
 
@@ -104,8 +101,7 @@ public static partial class ICoreWebView2ControllerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                HWND value = default;
-                instance.get_ParentWindow(ref value).ThrowOnError();
+                instance.get_ParentWindow(out var value).ThrowOnError();
                 return value;
             }
 
@@ -123,7 +119,7 @@ public static partial class ICoreWebView2ControllerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_CoreWebView2(out ICoreWebView2 value).ThrowOnError();
+                instance.get_CoreWebView2(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2>(value) : null;
             }
         }
@@ -138,8 +134,7 @@ public static partial class ICoreWebView2ControllerExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Controller2>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_COLOR value = default;
-                typed.get_DefaultBackgroundColor(ref value).ThrowOnError();
+                typed.get_DefaultBackgroundColor(out var value).ThrowOnError();
                 return value;
             }
 
@@ -164,8 +159,7 @@ public static partial class ICoreWebView2ControllerExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Controller3>(instance) is not { } typed)
                     return default;
 
-                double value = default;
-                typed.get_RasterizationScale(ref value).ThrowOnError();
+                typed.get_RasterizationScale(out var value).ThrowOnError();
                 return value;
             }
 
@@ -190,8 +184,7 @@ public static partial class ICoreWebView2ControllerExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Controller3>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_ShouldDetectMonitorScaleChanges(ref value).ThrowOnError();
+                typed.get_ShouldDetectMonitorScaleChanges(out var value).ThrowOnError();
                 return value;
             }
 
@@ -216,8 +209,7 @@ public static partial class ICoreWebView2ControllerExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Controller3>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_BOUNDS_MODE value = default;
-                typed.get_BoundsMode(ref value).ThrowOnError();
+                typed.get_BoundsMode(out var value).ThrowOnError();
                 return value;
             }
 
@@ -242,8 +234,7 @@ public static partial class ICoreWebView2ControllerExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Controller4>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_AllowExternalDrop(ref value).ThrowOnError();
+                typed.get_AllowExternalDrop(out var value).ThrowOnError();
                 return value;
             }
 

@@ -6,7 +6,7 @@ public partial interface ICoreWebView2PermissionSetting
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PermissionKind(ref COREWEBVIEW2_PERMISSION_KIND value);
+    HRESULT get_PermissionKind(out COREWEBVIEW2_PERMISSION_KIND value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,5 +14,5 @@ public partial interface ICoreWebView2PermissionSetting
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PermissionState(ref COREWEBVIEW2_PERMISSION_STATE value);
+    HRESULT get_PermissionState(out COREWEBVIEW2_PERMISSION_STATE value);
 }

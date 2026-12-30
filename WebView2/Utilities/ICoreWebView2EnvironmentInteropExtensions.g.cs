@@ -8,7 +8,7 @@ public static partial class ICoreWebView2EnvironmentInteropExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<IUnknown>? provider;
-        instance.GetAutomationProviderForWindow(hwnd, out IUnknown providerNative).ThrowOnError();
+        instance.GetAutomationProviderForWindow(hwnd, out var providerNative).ThrowOnError();
         provider = providerNative != null ? new ComObject<IUnknown>(providerNative) : null;
         return provider;
     }

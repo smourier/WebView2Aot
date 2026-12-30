@@ -11,7 +11,7 @@ public static partial class ICoreWebView2FrameInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Name(out PWSTR value).ThrowOnError();
+                instance.get_Name(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2FrameInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Source(out PWSTR value).ThrowOnError();
+                instance.get_Source(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -37,7 +37,7 @@ public static partial class ICoreWebView2FrameInfoExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2FrameInfo2>(instance) is not { } typed)
                     return default;
 
-                typed.get_ParentFrameInfo(out ICoreWebView2FrameInfo value).ThrowOnError();
+                typed.get_ParentFrameInfo(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2FrameInfo>(value) : null;
             }
         }
@@ -52,8 +52,7 @@ public static partial class ICoreWebView2FrameInfoExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2FrameInfo2>(instance) is not { } typed)
                     return default;
 
-                uint value = default;
-                typed.get_FrameId(ref value).ThrowOnError();
+                typed.get_FrameId(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -68,8 +67,7 @@ public static partial class ICoreWebView2FrameInfoExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2FrameInfo2>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_FRAME_KIND value = default;
-                typed.get_FrameKind(ref value).ThrowOnError();
+                typed.get_FrameKind(out var value).ThrowOnError();
                 return value;
             }
         }

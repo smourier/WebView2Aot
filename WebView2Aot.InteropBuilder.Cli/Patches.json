@@ -4,25 +4,6 @@
       "TypeName": "ICoreWebView2EnvironmentOptions4",
       "Methods": [
         {
-          "Name": "GetCustomSchemeRegistrations",
-          "Parameters": [
-            {
-              "Name": "count",
-              "Def": {
-                "TypeName": "uint",
-                "Direction": "Out"
-              }
-            },
-            {
-              "Name": "schemeRegistrations",
-              "Def": {
-                "TypeName": "nint",
-                "Direction": "Out"
-              }
-            }
-          ]
-        },
-        {
           "Name": "SetCustomSchemeRegistrations",
           "Parameters": [
             {
@@ -40,25 +21,6 @@
       "TypeName": "ICoreWebView2CustomSchemeRegistration",
       "Methods": [
         {
-          "Name": "GetAllowedOrigins",
-          "Parameters": [
-            {
-              "Name": "allowedOriginsCount",
-              "Def": {
-                "TypeName": "uint",
-                "Direction": "Out"
-              }
-            },
-            {
-              "Name": "allowedOrigins",
-              "Def": {
-                "TypeName": "nint",
-                "Direction": "Out"
-              }
-            }
-          ]
-        },
-        {
           "Name": "SetAllowedOrigins",
           "Parameters": [
             {
@@ -66,82 +28,6 @@
               "Def": {
                 "TypeName": "nint",
                 "IsNullDirection": true
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "TypeName": "ICoreWebView2Environment",
-      "Methods": [
-        {
-          "Name": "CreateWebResourceResponse",
-          "Parameters": [
-            {
-              "Name": "content",
-              "Def": {
-                "TypeName": "IStream?"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "TypeName": "ICoreWebView2_7",
-      "Methods": [
-        {
-          "Name": "PrintToPdf",
-          "Parameters": [
-            {
-              "Name": "printSettings",
-              "Def": {
-                "TypeName": "ICoreWebView2PrintSettings?"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "TypeName": "ICoreWebView2_16",
-      "Methods": [
-        {
-          "Name": "Print",
-          "Parameters": [
-            {
-              "Name": "printSettings",
-              "Def": {
-                "TypeName": "ICoreWebView2PrintSettings?"
-              }
-            }
-          ]
-        },
-        {
-          "Name": "PrintToPdfStream",
-          "Parameters": [
-            {
-              "Name": "printSettings",
-              "Def": {
-                "TypeName": "ICoreWebView2PrintSettings?"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "TypeName": "ICoreWebView2Notification",
-      "Methods": [
-        {
-          "Name": "GetVibrationPattern",
-          "Parameters": [
-            {
-              "Name": "vibrationPattern",
-              "Def": {
-                "TypeName": "nint",
-                "Direction": "Out"
               }
             }
           ]
@@ -162,30 +48,6 @@
               }
             }
           ]
-        }
-      ]
-    }
-  ],
-  "Methods": [
-    {
-      "Name": "CreateCoreWebView2EnvironmentWithOptions",
-      "Parameters": [
-        {
-          "Name": "environmentOptions",
-          "Def": {
-            "TypeName": "ICoreWebView2EnvironmentOptions?"
-          }
-        }
-      ]
-    },
-    {
-      "Name": "GetAvailableCoreWebView2BrowserVersionStringWithOptions",
-      "Parameters": [
-        {
-          "Name": "environmentOptions",
-          "Def": {
-            "TypeName": "ICoreWebView2EnvironmentOptions?"
-          }
         }
       ]
     }

@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Settings9 : ICoreWebView2Settings8
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsNonClientRegionSupportEnabled(ref BOOL value);
+    HRESULT get_IsNonClientRegionSupportEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

@@ -11,7 +11,7 @@ public static partial class ICoreWebView2ServiceWorkerRegisteredEventArgsExtensi
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ServiceWorkerRegistration(out ICoreWebView2ServiceWorkerRegistration value).ThrowOnError();
+                instance.get_ServiceWorkerRegistration(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ServiceWorkerRegistration>(value) : null;
             }
         }

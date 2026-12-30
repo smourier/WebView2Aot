@@ -244,7 +244,7 @@ public static partial class ICoreWebView2ProfileExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ProfileName(out PWSTR value).ThrowOnError();
+                instance.get_ProfileName(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -255,8 +255,7 @@ public static partial class ICoreWebView2ProfileExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsInPrivateModeEnabled(ref value).ThrowOnError();
+                instance.get_IsInPrivateModeEnabled(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -267,7 +266,7 @@ public static partial class ICoreWebView2ProfileExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ProfilePath(out PWSTR value).ThrowOnError();
+                instance.get_ProfilePath(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -278,7 +277,7 @@ public static partial class ICoreWebView2ProfileExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_DefaultDownloadFolderPath(out PWSTR value).ThrowOnError();
+                instance.get_DefaultDownloadFolderPath(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -297,8 +296,7 @@ public static partial class ICoreWebView2ProfileExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PREFERRED_COLOR_SCHEME value = default;
-                instance.get_PreferredColorScheme(ref value).ThrowOnError();
+                instance.get_PreferredColorScheme(out var value).ThrowOnError();
                 return value;
             }
 
@@ -320,8 +318,7 @@ public static partial class ICoreWebView2ProfileExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Profile3>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_TRACKING_PREVENTION_LEVEL value = default;
-                typed.get_PreferredTrackingPreventionLevel(ref value).ThrowOnError();
+                typed.get_PreferredTrackingPreventionLevel(out var value).ThrowOnError();
                 return value;
             }
 
@@ -346,7 +343,7 @@ public static partial class ICoreWebView2ProfileExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Profile5>(instance) is not { } typed)
                     return default;
 
-                typed.get_CookieManager(out ICoreWebView2CookieManager value).ThrowOnError();
+                typed.get_CookieManager(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2CookieManager>(value) : null;
             }
         }
@@ -361,8 +358,7 @@ public static partial class ICoreWebView2ProfileExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Profile6>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsPasswordAutosaveEnabled(ref value).ThrowOnError();
+                typed.get_IsPasswordAutosaveEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -387,8 +383,7 @@ public static partial class ICoreWebView2ProfileExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Profile6>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsGeneralAutofillEnabled(ref value).ThrowOnError();
+                typed.get_IsGeneralAutofillEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -413,8 +408,7 @@ public static partial class ICoreWebView2ProfileExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Profile9>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_AreWebViewScriptApisEnabledForServiceWorkers(ref value).ThrowOnError();
+                typed.get_AreWebViewScriptApisEnabledForServiceWorkers(out var value).ThrowOnError();
                 return value;
             }
 
@@ -439,7 +433,7 @@ public static partial class ICoreWebView2ProfileExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Profile9>(instance) is not { } typed)
                     return default;
 
-                typed.get_ServiceWorkerManager(out ICoreWebView2ServiceWorkerManager value).ThrowOnError();
+                typed.get_ServiceWorkerManager(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ServiceWorkerManager>(value) : null;
             }
         }
@@ -454,7 +448,7 @@ public static partial class ICoreWebView2ProfileExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Profile9>(instance) is not { } typed)
                     return default;
 
-                typed.get_SharedWorkerManager(out ICoreWebView2SharedWorkerManager value).ThrowOnError();
+                typed.get_SharedWorkerManager(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2SharedWorkerManager>(value) : null;
             }
         }

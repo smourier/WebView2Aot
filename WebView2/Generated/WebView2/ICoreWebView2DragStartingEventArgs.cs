@@ -6,7 +6,7 @@ public partial interface ICoreWebView2DragStartingEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AllowedDropEffects(ref uint value);
+    HRESULT get_AllowedDropEffects(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,7 +14,7 @@ public partial interface ICoreWebView2DragStartingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Handled(ref BOOL value);
+    HRESULT get_Handled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -22,7 +22,7 @@ public partial interface ICoreWebView2DragStartingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Position(ref POINT value);
+    HRESULT get_Position(out POINT value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

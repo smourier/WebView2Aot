@@ -8,7 +8,7 @@ public static partial class ICoreWebView2ProcessInfoCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2ProcessInfo>? value;
-        instance.GetValueAtIndex(index, out ICoreWebView2ProcessInfo valueNative).ThrowOnError();
+        instance.GetValueAtIndex(index, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2ProcessInfo>(valueNative) : null;
         return value;
     }
@@ -18,11 +18,10 @@ public static partial class ICoreWebView2ProcessInfoCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         var list = new List<IComObject<ICoreWebView2ProcessInfo>>();
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            instance.GetValueAtIndex((uint)i, out ICoreWebView2ProcessInfo itemNative).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var itemNative).ThrowOnError();
             var item = (itemNative != null ? new ComObject<ICoreWebView2ProcessInfo>(itemNative) : null)!;
             list.Add(item);
         }
@@ -35,11 +34,10 @@ public static partial class ICoreWebView2ProcessInfoCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
         ArgumentNullException.ThrowIfNull(action);
 
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            instance.GetValueAtIndex((uint)i, out ICoreWebView2ProcessInfo itemNative).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var itemNative).ThrowOnError();
             var item = (itemNative != null ? new ComObject<ICoreWebView2ProcessInfo>(itemNative) : null)!;
             try
             {
@@ -66,8 +64,7 @@ public static partial class ICoreWebView2ProcessInfoCollectionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Count(ref value).ThrowOnError();
+                instance.get_Count(out var value).ThrowOnError();
                 return value;
             }
         }

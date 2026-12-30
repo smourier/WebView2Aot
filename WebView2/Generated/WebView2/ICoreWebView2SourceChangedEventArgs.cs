@@ -6,5 +6,5 @@ public partial interface ICoreWebView2SourceChangedEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsNewDocument(ref BOOL value);
+    HRESULT get_IsNewDocument(out BOOL value);
 }

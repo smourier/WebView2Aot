@@ -11,8 +11,7 @@ public static partial class ICoreWebView2NonClientRegionChangedEventArgsExtensio
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_NON_CLIENT_REGION_KIND value = default;
-                instance.get_RegionKind(ref value).ThrowOnError();
+                instance.get_RegionKind(out var value).ThrowOnError();
                 return value;
             }
         }

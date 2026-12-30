@@ -14,11 +14,11 @@ public partial interface ICoreWebView2CrashReport
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ExceptionCode(ref uint value);
+    HRESULT get_ExceptionCode(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_FaultOffset(ref ulong value);
+    HRESULT get_FaultOffset(out ulong value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -30,5 +30,5 @@ public partial interface ICoreWebView2CrashReport
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ReportTime(ref ulong value);
+    HRESULT get_ReportTime(out ulong value);
 }

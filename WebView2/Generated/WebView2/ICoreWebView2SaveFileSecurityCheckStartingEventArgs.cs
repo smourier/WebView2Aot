@@ -6,7 +6,7 @@ public partial interface ICoreWebView2SaveFileSecurityCheckStartingEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_CancelSave(ref BOOL value);
+    HRESULT get_CancelSave(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -26,7 +26,7 @@ public partial interface ICoreWebView2SaveFileSecurityCheckStartingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_SuppressDefaultPolicy(ref BOOL value);
+    HRESULT get_SuppressDefaultPolicy(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

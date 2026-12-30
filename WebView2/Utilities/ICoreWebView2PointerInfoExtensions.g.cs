@@ -11,8 +11,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_PointerKind(ref value).ThrowOnError();
+                instance.get_PointerKind(out var value).ThrowOnError();
                 return value;
             }
 
@@ -30,8 +29,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_PointerId(ref value).ThrowOnError();
+                instance.get_PointerId(out var value).ThrowOnError();
                 return value;
             }
 
@@ -49,8 +47,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_FrameId(ref value).ThrowOnError();
+                instance.get_FrameId(out var value).ThrowOnError();
                 return value;
             }
 
@@ -68,8 +65,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_PointerFlags(ref value).ThrowOnError();
+                instance.get_PointerFlags(out var value).ThrowOnError();
                 return value;
             }
 
@@ -87,8 +83,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                RECT value = default;
-                instance.get_PointerDeviceRect(ref value).ThrowOnError();
+                instance.get_PointerDeviceRect(out var value).ThrowOnError();
                 return value;
             }
 
@@ -106,8 +101,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                RECT value = default;
-                instance.get_DisplayRect(ref value).ThrowOnError();
+                instance.get_DisplayRect(out var value).ThrowOnError();
                 return value;
             }
 
@@ -125,8 +119,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                POINT value = default;
-                instance.get_PixelLocation(ref value).ThrowOnError();
+                instance.get_PixelLocation(out var value).ThrowOnError();
                 return value;
             }
 
@@ -144,8 +137,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                POINT value = default;
-                instance.get_HimetricLocation(ref value).ThrowOnError();
+                instance.get_HimetricLocation(out var value).ThrowOnError();
                 return value;
             }
 
@@ -163,8 +155,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                POINT value = default;
-                instance.get_PixelLocationRaw(ref value).ThrowOnError();
+                instance.get_PixelLocationRaw(out var value).ThrowOnError();
                 return value;
             }
 
@@ -182,8 +173,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                POINT value = default;
-                instance.get_HimetricLocationRaw(ref value).ThrowOnError();
+                instance.get_HimetricLocationRaw(out var value).ThrowOnError();
                 return value;
             }
 
@@ -201,8 +191,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Time(ref value).ThrowOnError();
+                instance.get_Time(out var value).ThrowOnError();
                 return value;
             }
 
@@ -220,8 +209,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_HistoryCount(ref value).ThrowOnError();
+                instance.get_HistoryCount(out var value).ThrowOnError();
                 return value;
             }
 
@@ -239,8 +227,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_InputData(ref value).ThrowOnError();
+                instance.get_InputData(out var value).ThrowOnError();
                 return value;
             }
 
@@ -258,8 +245,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_KeyStates(ref value).ThrowOnError();
+                instance.get_KeyStates(out var value).ThrowOnError();
                 return value;
             }
 
@@ -277,8 +263,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                ulong value = default;
-                instance.get_PerformanceCount(ref value).ThrowOnError();
+                instance.get_PerformanceCount(out var value).ThrowOnError();
                 return value;
             }
 
@@ -296,8 +281,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_ButtonChangeKind(ref value).ThrowOnError();
+                instance.get_ButtonChangeKind(out var value).ThrowOnError();
                 return value;
             }
 
@@ -315,8 +299,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_PenFlags(ref value).ThrowOnError();
+                instance.get_PenFlags(out var value).ThrowOnError();
                 return value;
             }
 
@@ -334,8 +317,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_PenMask(ref value).ThrowOnError();
+                instance.get_PenMask(out var value).ThrowOnError();
                 return value;
             }
 
@@ -353,8 +335,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_PenPressure(ref value).ThrowOnError();
+                instance.get_PenPressure(out var value).ThrowOnError();
                 return value;
             }
 
@@ -372,8 +353,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_PenRotation(ref value).ThrowOnError();
+                instance.get_PenRotation(out var value).ThrowOnError();
                 return value;
             }
 
@@ -391,8 +371,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_PenTiltX(ref value).ThrowOnError();
+                instance.get_PenTiltX(out var value).ThrowOnError();
                 return value;
             }
 
@@ -410,8 +389,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_PenTiltY(ref value).ThrowOnError();
+                instance.get_PenTiltY(out var value).ThrowOnError();
                 return value;
             }
 
@@ -429,8 +407,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_TouchFlags(ref value).ThrowOnError();
+                instance.get_TouchFlags(out var value).ThrowOnError();
                 return value;
             }
 
@@ -448,8 +425,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_TouchMask(ref value).ThrowOnError();
+                instance.get_TouchMask(out var value).ThrowOnError();
                 return value;
             }
 
@@ -467,8 +443,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                RECT value = default;
-                instance.get_TouchContact(ref value).ThrowOnError();
+                instance.get_TouchContact(out var value).ThrowOnError();
                 return value;
             }
 
@@ -486,8 +461,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                RECT value = default;
-                instance.get_TouchContactRaw(ref value).ThrowOnError();
+                instance.get_TouchContactRaw(out var value).ThrowOnError();
                 return value;
             }
 
@@ -505,8 +479,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_TouchOrientation(ref value).ThrowOnError();
+                instance.get_TouchOrientation(out var value).ThrowOnError();
                 return value;
             }
 
@@ -524,8 +497,7 @@ public static partial class ICoreWebView2PointerInfoExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_TouchPressure(ref value).ThrowOnError();
+                instance.get_TouchPressure(out var value).ThrowOnError();
                 return value;
             }
 

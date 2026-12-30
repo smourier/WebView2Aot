@@ -42,11 +42,11 @@ public partial interface ICoreWebView2DownloadOperation
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_TotalBytesToReceive(ref long totalBytesToReceive);
+    HRESULT get_TotalBytesToReceive(out long totalBytesToReceive);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_BytesReceived(ref long bytesReceived);
+    HRESULT get_BytesReceived(out long bytesReceived);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -58,11 +58,11 @@ public partial interface ICoreWebView2DownloadOperation
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_State(ref COREWEBVIEW2_DOWNLOAD_STATE downloadState);
+    HRESULT get_State(out COREWEBVIEW2_DOWNLOAD_STATE downloadState);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_InterruptReason(ref COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON interruptReason);
+    HRESULT get_InterruptReason(out COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON interruptReason);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -78,5 +78,5 @@ public partial interface ICoreWebView2DownloadOperation
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_CanResume(ref BOOL canResume);
+    HRESULT get_CanResume(out BOOL canResume);
 }

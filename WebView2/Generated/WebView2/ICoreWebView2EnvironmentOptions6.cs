@@ -6,7 +6,7 @@ public partial interface ICoreWebView2EnvironmentOptions6
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AreBrowserExtensionsEnabled(ref BOOL value);
+    HRESULT get_AreBrowserExtensionsEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

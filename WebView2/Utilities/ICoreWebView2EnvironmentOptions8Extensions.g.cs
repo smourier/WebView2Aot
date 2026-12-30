@@ -11,8 +11,7 @@ public static partial class ICoreWebView2EnvironmentOptions8Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_SCROLLBAR_STYLE value = default;
-                instance.get_ScrollBarStyle(ref value).ThrowOnError();
+                instance.get_ScrollBarStyle(out var value).ThrowOnError();
                 return value;
             }
 

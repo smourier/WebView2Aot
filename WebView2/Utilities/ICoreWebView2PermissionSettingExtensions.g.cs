@@ -11,8 +11,7 @@ public static partial class ICoreWebView2PermissionSettingExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PERMISSION_KIND value = default;
-                instance.get_PermissionKind(ref value).ThrowOnError();
+                instance.get_PermissionKind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,7 +22,7 @@ public static partial class ICoreWebView2PermissionSettingExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_PermissionOrigin(out PWSTR value).ThrowOnError();
+                instance.get_PermissionOrigin(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,8 +33,7 @@ public static partial class ICoreWebView2PermissionSettingExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PERMISSION_STATE value = default;
-                instance.get_PermissionState(ref value).ThrowOnError();
+                instance.get_PermissionState(out var value).ThrowOnError();
                 return value;
             }
         }

@@ -22,11 +22,11 @@ public partial interface ICoreWebView2NewWindowRequestedEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Handled(ref BOOL handled);
+    HRESULT get_Handled(out BOOL handled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsUserInitiated(ref BOOL isUserInitiated);
+    HRESULT get_IsUserInitiated(out BOOL isUserInitiated);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

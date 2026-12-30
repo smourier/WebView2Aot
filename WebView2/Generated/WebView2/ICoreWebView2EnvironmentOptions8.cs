@@ -6,7 +6,7 @@ public partial interface ICoreWebView2EnvironmentOptions8
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ScrollBarStyle(ref COREWEBVIEW2_SCROLLBAR_STYLE value);
+    HRESULT get_ScrollBarStyle(out COREWEBVIEW2_SCROLLBAR_STYLE value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

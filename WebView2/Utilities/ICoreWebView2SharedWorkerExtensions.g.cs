@@ -11,7 +11,7 @@ public static partial class ICoreWebView2SharedWorkerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Origin(out PWSTR value).ThrowOnError();
+                instance.get_Origin(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2SharedWorkerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ScriptUri(out PWSTR value).ThrowOnError();
+                instance.get_ScriptUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -33,7 +33,7 @@ public static partial class ICoreWebView2SharedWorkerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_TopLevelOrigin(out PWSTR value).ThrowOnError();
+                instance.get_TopLevelOrigin(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }

@@ -6,7 +6,7 @@ public partial interface ICoreWebView2AcceleratorKeyPressedEventArgs2 : ICoreWeb
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsBrowserAcceleratorKeyEnabled(ref BOOL value);
+    HRESULT get_IsBrowserAcceleratorKeyEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

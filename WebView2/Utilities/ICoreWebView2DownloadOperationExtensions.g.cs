@@ -38,7 +38,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Uri(out PWSTR value).ThrowOnError();
+                instance.get_Uri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -49,7 +49,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ContentDisposition(out PWSTR value).ThrowOnError();
+                instance.get_ContentDisposition(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -60,7 +60,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_MimeType(out PWSTR value).ThrowOnError();
+                instance.get_MimeType(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -71,8 +71,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                long value = default;
-                instance.get_TotalBytesToReceive(ref value).ThrowOnError();
+                instance.get_TotalBytesToReceive(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -83,8 +82,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                long value = default;
-                instance.get_BytesReceived(ref value).ThrowOnError();
+                instance.get_BytesReceived(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -95,7 +93,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_EstimatedEndTime(out PWSTR value).ThrowOnError();
+                instance.get_EstimatedEndTime(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -106,7 +104,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ResultFilePath(out PWSTR value).ThrowOnError();
+                instance.get_ResultFilePath(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -117,8 +115,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_DOWNLOAD_STATE value = default;
-                instance.get_State(ref value).ThrowOnError();
+                instance.get_State(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -129,8 +126,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON value = default;
-                instance.get_InterruptReason(ref value).ThrowOnError();
+                instance.get_InterruptReason(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -141,8 +137,7 @@ public static partial class ICoreWebView2DownloadOperationExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_CanResume(ref value).ThrowOnError();
+                instance.get_CanResume(out var value).ThrowOnError();
                 return value;
             }
         }

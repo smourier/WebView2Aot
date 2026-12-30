@@ -8,7 +8,7 @@ public static partial class ICoreWebView2ContextMenuItemCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2ContextMenuItem>? value;
-        instance.GetValueAtIndex(index, out ICoreWebView2ContextMenuItem valueNative).ThrowOnError();
+        instance.GetValueAtIndex(index, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2ContextMenuItem>(valueNative) : null;
         return value;
     }
@@ -32,11 +32,10 @@ public static partial class ICoreWebView2ContextMenuItemCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         var list = new List<IComObject<ICoreWebView2ContextMenuItem>>();
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            instance.GetValueAtIndex((uint)i, out ICoreWebView2ContextMenuItem itemNative).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var itemNative).ThrowOnError();
             var item = (itemNative != null ? new ComObject<ICoreWebView2ContextMenuItem>(itemNative) : null)!;
             list.Add(item);
         }
@@ -49,11 +48,10 @@ public static partial class ICoreWebView2ContextMenuItemCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
         ArgumentNullException.ThrowIfNull(action);
 
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            instance.GetValueAtIndex((uint)i, out ICoreWebView2ContextMenuItem itemNative).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var itemNative).ThrowOnError();
             var item = (itemNative != null ? new ComObject<ICoreWebView2ContextMenuItem>(itemNative) : null)!;
             try
             {
@@ -84,8 +82,7 @@ public static partial class ICoreWebView2ContextMenuItemCollectionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Count(ref value).ThrowOnError();
+                instance.get_Count(out var value).ThrowOnError();
                 return value;
             }
         }

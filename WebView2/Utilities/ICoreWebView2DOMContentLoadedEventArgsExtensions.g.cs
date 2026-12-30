@@ -11,8 +11,7 @@ public static partial class ICoreWebView2DOMContentLoadedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                ulong value = default;
-                instance.get_NavigationId(ref value).ThrowOnError();
+                instance.get_NavigationId(out var value).ThrowOnError();
                 return value;
             }
         }

@@ -142,15 +142,15 @@ public partial interface ICoreWebView2
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_BrowserProcessId(ref uint value);
+    HRESULT get_BrowserProcessId(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_CanGoBack(ref BOOL canGoBack);
+    HRESULT get_CanGoBack(out BOOL canGoBack);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_CanGoForward(ref BOOL canGoForward);
+    HRESULT get_CanGoForward(out BOOL canGoForward);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -210,7 +210,7 @@ public partial interface ICoreWebView2
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ContainsFullScreenElement(ref BOOL containsFullScreenElement);
+    HRESULT get_ContainsFullScreenElement(out BOOL containsFullScreenElement);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

@@ -8,7 +8,7 @@ public static partial class ICoreWebView2Interop2Extensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2>? coreWebView2;
-        instance.GetComICoreWebView2(out ICoreWebView2 coreWebView2Native).ThrowOnError();
+        instance.GetComICoreWebView2(out var coreWebView2Native).ThrowOnError();
         coreWebView2 = coreWebView2Native != null ? new ComObject<ICoreWebView2>(coreWebView2Native) : null;
         return coreWebView2;
     }

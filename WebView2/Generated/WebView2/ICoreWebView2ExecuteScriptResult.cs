@@ -6,7 +6,7 @@ public partial interface ICoreWebView2ExecuteScriptResult
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Succeeded(ref BOOL value);
+    HRESULT get_Succeeded(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

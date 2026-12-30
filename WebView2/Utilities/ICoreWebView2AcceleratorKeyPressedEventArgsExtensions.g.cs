@@ -11,8 +11,7 @@ public static partial class ICoreWebView2AcceleratorKeyPressedEventArgsExtension
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_KEY_EVENT_KIND value = default;
-                instance.get_KeyEventKind(ref value).ThrowOnError();
+                instance.get_KeyEventKind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2AcceleratorKeyPressedEventArgsExtension
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_VirtualKey(ref value).ThrowOnError();
+                instance.get_VirtualKey(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -35,8 +33,7 @@ public static partial class ICoreWebView2AcceleratorKeyPressedEventArgsExtension
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_KeyEventLParam(ref value).ThrowOnError();
+                instance.get_KeyEventLParam(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -47,8 +44,7 @@ public static partial class ICoreWebView2AcceleratorKeyPressedEventArgsExtension
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PHYSICAL_KEY_STATUS value = default;
-                instance.get_PhysicalKeyStatus(ref value).ThrowOnError();
+                instance.get_PhysicalKeyStatus(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -59,8 +55,7 @@ public static partial class ICoreWebView2AcceleratorKeyPressedEventArgsExtension
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Handled(ref value).ThrowOnError();
+                instance.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -82,8 +77,7 @@ public static partial class ICoreWebView2AcceleratorKeyPressedEventArgsExtension
                 if (WebView2Utilities.GetInterface<ICoreWebView2AcceleratorKeyPressedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsBrowserAcceleratorKeyEnabled(ref value).ThrowOnError();
+                typed.get_IsBrowserAcceleratorKeyEnabled(out var value).ThrowOnError();
                 return value;
             }
 

@@ -14,7 +14,7 @@ public partial interface ICoreWebView2ContextMenuItem
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_CommandId(ref int value);
+    HRESULT get_CommandId(out int value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -26,7 +26,7 @@ public partial interface ICoreWebView2ContextMenuItem
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Kind(ref COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND value);
+    HRESULT get_Kind(out COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -34,7 +34,7 @@ public partial interface ICoreWebView2ContextMenuItem
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsEnabled(ref BOOL value);
+    HRESULT get_IsEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -42,7 +42,7 @@ public partial interface ICoreWebView2ContextMenuItem
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsChecked(ref BOOL value);
+    HRESULT get_IsChecked(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

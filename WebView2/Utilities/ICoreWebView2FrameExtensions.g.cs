@@ -16,8 +16,7 @@ public static partial class ICoreWebView2FrameExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         bool destroyed;
-        var destroyedNative = BOOL.FALSE;
-        instance.IsDestroyed(ref destroyedNative).ThrowOnError();
+        instance.IsDestroyed(out var destroyedNative).ThrowOnError();
         destroyed = destroyedNative;
         return destroyed;
     }
@@ -111,7 +110,7 @@ public static partial class ICoreWebView2FrameExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Name(out PWSTR value).ThrowOnError();
+                instance.get_Name(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -126,8 +125,7 @@ public static partial class ICoreWebView2FrameExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Frame5>(instance) is not { } typed)
                     return default;
 
-                uint value = default;
-                typed.get_FrameId(ref value).ThrowOnError();
+                typed.get_FrameId(out var value).ThrowOnError();
                 return value;
             }
         }

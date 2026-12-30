@@ -64,8 +64,7 @@ public static partial class ICoreWebView2FindExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_ActiveMatchIndex(ref value).ThrowOnError();
+                instance.get_ActiveMatchIndex(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -76,8 +75,7 @@ public static partial class ICoreWebView2FindExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_MatchCount(ref value).ThrowOnError();
+                instance.get_MatchCount(out var value).ThrowOnError();
                 return value;
             }
         }

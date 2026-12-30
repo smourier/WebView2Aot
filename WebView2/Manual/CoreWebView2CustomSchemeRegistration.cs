@@ -54,9 +54,9 @@ public partial class CoreWebView2CustomSchemeRegistration :
         ReplaceAllowedOrigins([.. allowedOrigins.Select(CopyOrigin)]);
     }
 
-    public HRESULT get_HasAuthorityComponent(ref BOOL hasAuthorityComponent) => GetProperty(ref hasAuthorityComponent);
+    public HRESULT get_HasAuthorityComponent(out BOOL hasAuthorityComponent) => GetProperty(out hasAuthorityComponent);
     public HRESULT get_SchemeName(out PWSTR schemeName) => GetProperty(out schemeName);
-    public HRESULT get_TreatAsSecure(ref BOOL treatAsSecure) => GetProperty(ref treatAsSecure);
+    public HRESULT get_TreatAsSecure(out BOOL treatAsSecure) => GetProperty(out treatAsSecure);
     public HRESULT put_HasAuthorityComponent(BOOL hasAuthorityComponent) => SetProperty(hasAuthorityComponent);
     public HRESULT put_TreatAsSecure(BOOL value) => SetProperty(value);
 

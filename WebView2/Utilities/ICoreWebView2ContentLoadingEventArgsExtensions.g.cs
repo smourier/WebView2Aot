@@ -11,8 +11,7 @@ public static partial class ICoreWebView2ContentLoadingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsErrorPage(ref value).ThrowOnError();
+                instance.get_IsErrorPage(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2ContentLoadingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                ulong value = default;
-                instance.get_NavigationId(ref value).ThrowOnError();
+                instance.get_NavigationId(out var value).ThrowOnError();
                 return value;
             }
         }

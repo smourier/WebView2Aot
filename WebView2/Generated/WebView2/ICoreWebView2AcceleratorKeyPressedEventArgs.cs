@@ -6,23 +6,23 @@ public partial interface ICoreWebView2AcceleratorKeyPressedEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_KeyEventKind(ref COREWEBVIEW2_KEY_EVENT_KIND keyEventKind);
+    HRESULT get_KeyEventKind(out COREWEBVIEW2_KEY_EVENT_KIND keyEventKind);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_VirtualKey(ref uint virtualKey);
+    HRESULT get_VirtualKey(out uint virtualKey);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_KeyEventLParam(ref int lParam);
+    HRESULT get_KeyEventLParam(out int lParam);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PhysicalKeyStatus(ref COREWEBVIEW2_PHYSICAL_KEY_STATUS physicalKeyStatus);
+    HRESULT get_PhysicalKeyStatus(out COREWEBVIEW2_PHYSICAL_KEY_STATUS physicalKeyStatus);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Handled(ref BOOL handled);
+    HRESULT get_Handled(out BOOL handled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

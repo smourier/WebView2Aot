@@ -22,11 +22,11 @@ public partial interface ICoreWebView2CompositionController
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Cursor(ref HCURSOR cursor);
+    HRESULT get_Cursor(out HCURSOR cursor);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_SystemCursorId(ref uint systemCursorId);
+    HRESULT get_SystemCursorId(out uint systemCursorId);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

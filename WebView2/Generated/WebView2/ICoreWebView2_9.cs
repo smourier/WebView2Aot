@@ -14,7 +14,7 @@ public partial interface ICoreWebView2_9 : ICoreWebView2_8
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsDefaultDownloadDialogOpen(ref BOOL value);
+    HRESULT get_IsDefaultDownloadDialogOpen(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -26,7 +26,7 @@ public partial interface ICoreWebView2_9 : ICoreWebView2_8
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_DefaultDownloadDialogCornerAlignment(ref COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT value);
+    HRESULT get_DefaultDownloadDialogCornerAlignment(out COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -34,7 +34,7 @@ public partial interface ICoreWebView2_9 : ICoreWebView2_8
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_DefaultDownloadDialogMargin(ref POINT value);
+    HRESULT get_DefaultDownloadDialogMargin(out POINT value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

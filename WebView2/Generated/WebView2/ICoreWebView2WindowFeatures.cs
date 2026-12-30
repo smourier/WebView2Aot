@@ -6,41 +6,41 @@ public partial interface ICoreWebView2WindowFeatures
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasPosition(ref BOOL value);
+    HRESULT get_HasPosition(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasSize(ref BOOL value);
+    HRESULT get_HasSize(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Left(ref uint value);
+    HRESULT get_Left(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Top(ref uint value);
+    HRESULT get_Top(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Height(ref uint value);
+    HRESULT get_Height(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Width(ref uint value);
+    HRESULT get_Width(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ShouldDisplayMenuBar(ref BOOL value);
+    HRESULT get_ShouldDisplayMenuBar(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ShouldDisplayStatus(ref BOOL value);
+    HRESULT get_ShouldDisplayStatus(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ShouldDisplayToolbar(ref BOOL value);
+    HRESULT get_ShouldDisplayToolbar(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ShouldDisplayScrollBars(ref BOOL value);
+    HRESULT get_ShouldDisplayScrollBars(out BOOL value);
 }

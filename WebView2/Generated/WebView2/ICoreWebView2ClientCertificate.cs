@@ -14,11 +14,11 @@ public partial interface ICoreWebView2ClientCertificate
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ValidFrom(ref double value);
+    HRESULT get_ValidFrom(out double value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ValidTo(ref double value);
+    HRESULT get_ValidTo(out double value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -38,5 +38,5 @@ public partial interface ICoreWebView2ClientCertificate
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Kind(ref COREWEBVIEW2_CLIENT_CERTIFICATE_KIND value);
+    HRESULT get_Kind(out COREWEBVIEW2_CLIENT_CERTIFICATE_KIND value);
 }

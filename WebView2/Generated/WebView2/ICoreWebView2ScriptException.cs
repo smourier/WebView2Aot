@@ -6,11 +6,11 @@ public partial interface ICoreWebView2ScriptException
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_LineNumber(ref uint value);
+    HRESULT get_LineNumber(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ColumnNumber(ref uint value);
+    HRESULT get_ColumnNumber(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

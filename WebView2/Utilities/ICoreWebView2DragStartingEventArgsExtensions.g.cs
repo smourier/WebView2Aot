@@ -8,7 +8,7 @@ public static partial class ICoreWebView2DragStartingEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? value;
-        instance.GetDeferral(out ICoreWebView2Deferral valueNative).ThrowOnError();
+        instance.GetDeferral(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2Deferral>(valueNative) : null;
         return value;
     }
@@ -23,8 +23,7 @@ public static partial class ICoreWebView2DragStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_AllowedDropEffects(ref value).ThrowOnError();
+                instance.get_AllowedDropEffects(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -35,7 +34,7 @@ public static partial class ICoreWebView2DragStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Data(out IDataObject value).ThrowOnError();
+                instance.get_Data(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -46,8 +45,7 @@ public static partial class ICoreWebView2DragStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Handled(ref value).ThrowOnError();
+                instance.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -65,8 +63,7 @@ public static partial class ICoreWebView2DragStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                POINT value = default;
-                instance.get_Position(ref value).ThrowOnError();
+                instance.get_Position(out var value).ThrowOnError();
                 return value;
             }
         }

@@ -61,8 +61,7 @@ public static partial class ICoreWebView2Extensions
                     return;
                 }
 
-                var succeeded = BOOL.FALSE;
-                p.get_Succeeded(ref succeeded);
+                p.get_Succeeded(out var succeeded);
                 if (!succeeded)
                 {
                     p.get_Exception(out var error);
@@ -137,8 +136,7 @@ public static partial class ICoreWebView2Extensions
                     return;
                 }
 
-                var succeeded = BOOL.FALSE;
-                p.get_Succeeded(ref succeeded);
+                p.get_Succeeded(out var succeeded);
                 if (!succeeded)
                 {
                     p.get_Exception(out var error);

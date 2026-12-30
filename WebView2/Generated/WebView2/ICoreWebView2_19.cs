@@ -6,7 +6,7 @@ public partial interface ICoreWebView2_19 : ICoreWebView2_18
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_MemoryUsageTargetLevel(ref COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL value);
+    HRESULT get_MemoryUsageTargetLevel(out COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

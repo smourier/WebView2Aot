@@ -11,7 +11,7 @@ public static partial class ICoreWebView2CrashReportExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_BucketId(out PWSTR value).ThrowOnError();
+                instance.get_BucketId(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2CrashReportExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_CrashReportId(out PWSTR value).ThrowOnError();
+                instance.get_CrashReportId(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -33,8 +33,7 @@ public static partial class ICoreWebView2CrashReportExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_ExceptionCode(ref value).ThrowOnError();
+                instance.get_ExceptionCode(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -45,8 +44,7 @@ public static partial class ICoreWebView2CrashReportExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                ulong value = default;
-                instance.get_FaultOffset(ref value).ThrowOnError();
+                instance.get_FaultOffset(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -57,7 +55,7 @@ public static partial class ICoreWebView2CrashReportExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_FaultingModuleName(out PWSTR value).ThrowOnError();
+                instance.get_FaultingModuleName(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -68,7 +66,7 @@ public static partial class ICoreWebView2CrashReportExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_FaultingModuleVersion(out PWSTR value).ThrowOnError();
+                instance.get_FaultingModuleVersion(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -79,8 +77,7 @@ public static partial class ICoreWebView2CrashReportExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                ulong value = default;
-                instance.get_ReportTime(ref value).ThrowOnError();
+                instance.get_ReportTime(out var value).ThrowOnError();
                 return value;
             }
         }

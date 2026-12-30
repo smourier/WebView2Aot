@@ -34,7 +34,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
         IComObject<ICoreWebView2WebResourceResponse>? response;
         using var reasonPhraseStr = new DirectN.Extensions.Utilities.Pwstr(reasonPhrase);
         using var headersStr = new DirectN.Extensions.Utilities.Pwstr(headers);
-        instance.CreateWebResourceResponse(content != null ? new DirectN.Extensions.Utilities.ManagedIStream(content) : null, statusCode, reasonPhraseStr, headersStr, out ICoreWebView2WebResourceResponse responseNative).ThrowOnError();
+        instance.CreateWebResourceResponse(content != null ? new DirectN.Extensions.Utilities.ManagedIStream(content) : null, statusCode, reasonPhraseStr, headersStr, out var responseNative).ThrowOnError();
         response = responseNative != null ? new ComObject<ICoreWebView2WebResourceResponse>(responseNative) : null;
         return response;
     }
@@ -51,7 +51,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
         using var uriStr = new DirectN.Extensions.Utilities.Pwstr(uri);
         using var MethodStr = new DirectN.Extensions.Utilities.Pwstr(Method);
         using var HeadersStr = new DirectN.Extensions.Utilities.Pwstr(Headers);
-        typed.CreateWebResourceRequest(uriStr, MethodStr, new DirectN.Extensions.Utilities.ManagedIStream(postData), HeadersStr, out ICoreWebView2WebResourceRequest valueNative).ThrowOnError();
+        typed.CreateWebResourceRequest(uriStr, MethodStr, new DirectN.Extensions.Utilities.ManagedIStream(postData), HeadersStr, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2WebResourceRequest>(valueNative) : null;
         return value;
     }
@@ -93,7 +93,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
             return default;
 
         IComObject<ICoreWebView2PointerInfo>? value;
-        typed.CreateCoreWebView2PointerInfo(out ICoreWebView2PointerInfo valueNative).ThrowOnError();
+        typed.CreateCoreWebView2PointerInfo(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2PointerInfo>(valueNative) : null;
         return value;
     }
@@ -107,7 +107,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
             return default;
 
         IComObject<IUnknown>? value;
-        typed.GetAutomationProviderForWindow(hwnd, out IUnknown valueNative).ThrowOnError();
+        typed.GetAutomationProviderForWindow(hwnd, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<IUnknown>(valueNative) : null;
         return value;
     }
@@ -121,7 +121,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
             return default;
 
         IComObject<ICoreWebView2PrintSettings>? value;
-        typed.CreatePrintSettings(out ICoreWebView2PrintSettings valueNative).ThrowOnError();
+        typed.CreatePrintSettings(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2PrintSettings>(valueNative) : null;
         return value;
     }
@@ -135,7 +135,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
             return default;
 
         IComObject<ICoreWebView2ProcessInfoCollection>? value;
-        typed.GetProcessInfos(out ICoreWebView2ProcessInfoCollection valueNative).ThrowOnError();
+        typed.GetProcessInfos(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2ProcessInfoCollection>(valueNative) : null;
         return value;
     }
@@ -150,7 +150,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
 
         IComObject<ICoreWebView2ContextMenuItem>? value;
         using var LabelStr = new DirectN.Extensions.Utilities.Pwstr(Label);
-        typed.CreateContextMenuItem(LabelStr, new DirectN.Extensions.Utilities.ManagedIStream(iconStream), Kind, out ICoreWebView2ContextMenuItem valueNative).ThrowOnError();
+        typed.CreateContextMenuItem(LabelStr, new DirectN.Extensions.Utilities.ManagedIStream(iconStream), Kind, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2ContextMenuItem>(valueNative) : null;
         return value;
     }
@@ -164,7 +164,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
             return default;
 
         IComObject<ICoreWebView2ControllerOptions>? value;
-        typed.CreateCoreWebView2ControllerOptions(out ICoreWebView2ControllerOptions valueNative).ThrowOnError();
+        typed.CreateCoreWebView2ControllerOptions(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2ControllerOptions>(valueNative) : null;
         return value;
     }
@@ -234,7 +234,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
             return default;
 
         IComObject<ICoreWebView2SharedBuffer>? value;
-        typed.CreateSharedBuffer(Size, out ICoreWebView2SharedBuffer valueNative).ThrowOnError();
+        typed.CreateSharedBuffer(Size, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2SharedBuffer>(valueNative) : null;
         return value;
     }
@@ -277,7 +277,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
 
         IComObject<ICoreWebView2FileSystemHandle>? value;
         using var pathStr = new DirectN.Extensions.Utilities.Pwstr(path);
-        typed.CreateWebFileSystemFileHandle(pathStr, permission, out ICoreWebView2FileSystemHandle valueNative).ThrowOnError();
+        typed.CreateWebFileSystemFileHandle(pathStr, permission, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2FileSystemHandle>(valueNative) : null;
         return value;
     }
@@ -292,7 +292,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
 
         IComObject<ICoreWebView2FileSystemHandle>? value;
         using var pathStr = new DirectN.Extensions.Utilities.Pwstr(path);
-        typed.CreateWebFileSystemDirectoryHandle(pathStr, permission, out ICoreWebView2FileSystemHandle valueNative).ThrowOnError();
+        typed.CreateWebFileSystemDirectoryHandle(pathStr, permission, out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2FileSystemHandle>(valueNative) : null;
         return value;
     }
@@ -306,8 +306,22 @@ public static partial class ICoreWebView2EnvironmentExtensions
             return default;
 
         IComObject<ICoreWebView2FindOptions>? value;
-        typed.CreateFindOptions(out ICoreWebView2FindOptions valueNative).ThrowOnError();
+        typed.CreateFindOptions(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2FindOptions>(valueNative) : null;
+        return value;
+    }
+
+    /// <remarks>Requires <see cref="ICoreWebView2Environment16"/>.</remarks>
+    public static IComObject<ICoreWebView2DiagnosticMonitor>? CreateDiagnosticMonitor(this ICoreWebView2Environment instance)
+    {
+        ArgumentNullException.ThrowIfNull(instance);
+
+        if (WebView2Utilities.GetInterface<ICoreWebView2Environment16>(instance) is not { } typed)
+            return default;
+
+        IComObject<ICoreWebView2DiagnosticMonitor>? value;
+        typed.CreateDiagnosticMonitor(out var valueNative).ThrowOnError();
+        value = valueNative != null ? new ComObject<ICoreWebView2DiagnosticMonitor>(valueNative) : null;
         return value;
     }
 
@@ -360,6 +374,9 @@ public static partial class ICoreWebView2EnvironmentExtensions
     /// <remarks>Requires <see cref="ICoreWebView2Environment15"/>.</remarks>
     public static IComObject<ICoreWebView2FindOptions>? CreateFindOptions(this IComObject<ICoreWebView2Environment> instance) => CreateFindOptions(instance?.Object!);
 
+    /// <remarks>Requires <see cref="ICoreWebView2Environment16"/>.</remarks>
+    public static IComObject<ICoreWebView2DiagnosticMonitor>? CreateDiagnosticMonitor(this IComObject<ICoreWebView2Environment> instance) => CreateDiagnosticMonitor(instance?.Object!);
+
     extension(ICoreWebView2Environment instance)
     {
         public string? BrowserVersionString
@@ -368,7 +385,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_BrowserVersionString(out PWSTR value).ThrowOnError();
+                instance.get_BrowserVersionString(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -383,7 +400,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Environment7>(instance) is not { } typed)
                     return default;
 
-                typed.get_UserDataFolder(out PWSTR value).ThrowOnError();
+                typed.get_UserDataFolder(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -398,7 +415,7 @@ public static partial class ICoreWebView2EnvironmentExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Environment11>(instance) is not { } typed)
                     return default;
 
-                typed.get_FailureReportFolderPath(out PWSTR value).ThrowOnError();
+                typed.get_FailureReportFolderPath(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }

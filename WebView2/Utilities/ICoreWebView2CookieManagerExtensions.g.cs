@@ -12,7 +12,7 @@ public static partial class ICoreWebView2CookieManagerExtensions
         using var valueStr = new DirectN.Extensions.Utilities.Pwstr(value);
         using var domainStr = new DirectN.Extensions.Utilities.Pwstr(domain);
         using var pathStr = new DirectN.Extensions.Utilities.Pwstr(path);
-        instance.CreateCookie(nameStr, valueStr, domainStr, pathStr, out ICoreWebView2Cookie cookieNative).ThrowOnError();
+        instance.CreateCookie(nameStr, valueStr, domainStr, pathStr, out var cookieNative).ThrowOnError();
         cookie = cookieNative != null ? new ComObject<ICoreWebView2Cookie>(cookieNative) : null;
         return cookie;
     }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2CookieManagerExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Cookie>? cookie;
-        instance.CopyCookie(cookieParam, out ICoreWebView2Cookie cookieNative).ThrowOnError();
+        instance.CopyCookie(cookieParam, out var cookieNative).ThrowOnError();
         cookie = cookieNative != null ? new ComObject<ICoreWebView2Cookie>(cookieNative) : null;
         return cookie;
     }

@@ -1,0 +1,7 @@
+﻿#nullable enable
+namespace WebView2;
+
+public enum COREWEBVIEW2_DIAGNOSTIC_CATEGORY
+{
+    COREWEBVIEW2_DIAGNOSTIC_CATEGORY_NETWORK_REQUEST = 0,
+}

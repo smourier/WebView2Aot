@@ -11,8 +11,7 @@ public static partial class ICoreWebView2EnvironmentOptions7Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_CHANNEL_SEARCH_KIND value = default;
-                instance.get_ChannelSearchKind(ref value).ThrowOnError();
+                instance.get_ChannelSearchKind(out var value).ThrowOnError();
                 return value;
             }
 
@@ -30,8 +29,7 @@ public static partial class ICoreWebView2EnvironmentOptions7Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_RELEASE_CHANNELS value = default;
-                instance.get_ReleaseChannels(ref value).ThrowOnError();
+                instance.get_ReleaseChannels(out var value).ThrowOnError();
                 return value;
             }
 

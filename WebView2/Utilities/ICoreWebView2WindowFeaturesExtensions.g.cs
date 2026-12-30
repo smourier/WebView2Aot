@@ -11,8 +11,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasPosition(ref value).ThrowOnError();
+                instance.get_HasPosition(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasSize(ref value).ThrowOnError();
+                instance.get_HasSize(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -35,8 +33,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Left(ref value).ThrowOnError();
+                instance.get_Left(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -47,8 +44,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Top(ref value).ThrowOnError();
+                instance.get_Top(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -59,8 +55,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Height(ref value).ThrowOnError();
+                instance.get_Height(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -71,8 +66,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Width(ref value).ThrowOnError();
+                instance.get_Width(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -83,8 +77,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldDisplayMenuBar(ref value).ThrowOnError();
+                instance.get_ShouldDisplayMenuBar(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -95,8 +88,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldDisplayStatus(ref value).ThrowOnError();
+                instance.get_ShouldDisplayStatus(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -107,8 +99,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldDisplayToolbar(ref value).ThrowOnError();
+                instance.get_ShouldDisplayToolbar(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -119,8 +110,7 @@ public static partial class ICoreWebView2WindowFeaturesExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldDisplayScrollBars(ref value).ThrowOnError();
+                instance.get_ShouldDisplayScrollBars(out var value).ThrowOnError();
                 return value;
             }
         }

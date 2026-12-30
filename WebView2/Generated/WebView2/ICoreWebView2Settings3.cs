@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Settings3 : ICoreWebView2Settings2
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AreBrowserAcceleratorKeysEnabled(ref BOOL value);
+    HRESULT get_AreBrowserAcceleratorKeysEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

@@ -8,7 +8,7 @@ public static partial class ICoreWebView2FrameInfoCollectionIteratorExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2FrameInfo>? value;
-        instance.GetCurrent(out ICoreWebView2FrameInfo valueNative).ThrowOnError();
+        instance.GetCurrent(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2FrameInfo>(valueNative) : null;
         return value;
     }
@@ -18,8 +18,7 @@ public static partial class ICoreWebView2FrameInfoCollectionIteratorExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         bool value;
-        var valueNative = BOOL.FALSE;
-        instance.MoveNext(ref valueNative).ThrowOnError();
+        instance.MoveNext(out var valueNative).ThrowOnError();
         value = valueNative;
         return value;
     }
@@ -31,17 +30,15 @@ public static partial class ICoreWebView2FrameInfoCollectionIteratorExtensions
         var list = new List<IComObject<ICoreWebView2FrameInfo>>();
         while (true)
         {
-            var hasCurrent = BOOL.FALSE;
-            instance.get_HasCurrent(ref hasCurrent).ThrowOnError();
+            instance.get_HasCurrent(out var hasCurrent).ThrowOnError();
             if (!hasCurrent)
                 break;
 
-            instance.GetCurrent(out ICoreWebView2FrameInfo itemNative).ThrowOnError();
+            instance.GetCurrent(out var itemNative).ThrowOnError();
             var item = (itemNative != null ? new ComObject<ICoreWebView2FrameInfo>(itemNative) : null)!;
             list.Add(item);
 
-            var hasNext = BOOL.FALSE;
-            instance.MoveNext(ref hasNext).ThrowOnError();
+            instance.MoveNext(out var hasNext).ThrowOnError();
             if (!hasNext)
                 break;
         }
@@ -56,12 +53,11 @@ public static partial class ICoreWebView2FrameInfoCollectionIteratorExtensions
 
         while (true)
         {
-            var hasCurrent = BOOL.FALSE;
-            instance.get_HasCurrent(ref hasCurrent).ThrowOnError();
+            instance.get_HasCurrent(out var hasCurrent).ThrowOnError();
             if (!hasCurrent)
                 break;
 
-            instance.GetCurrent(out ICoreWebView2FrameInfo itemNative).ThrowOnError();
+            instance.GetCurrent(out var itemNative).ThrowOnError();
             var item = (itemNative != null ? new ComObject<ICoreWebView2FrameInfo>(itemNative) : null)!;
             try
             {
@@ -72,8 +68,7 @@ public static partial class ICoreWebView2FrameInfoCollectionIteratorExtensions
                 item?.Dispose();
             }
 
-            var hasNext = BOOL.FALSE;
-            instance.MoveNext(ref hasNext).ThrowOnError();
+            instance.MoveNext(out var hasNext).ThrowOnError();
             if (!hasNext)
                 break;
         }
@@ -95,8 +90,7 @@ public static partial class ICoreWebView2FrameInfoCollectionIteratorExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasCurrent(ref value).ThrowOnError();
+                instance.get_HasCurrent(out var value).ThrowOnError();
                 return value;
             }
         }

@@ -11,8 +11,7 @@ public static partial class ICoreWebView2MoveFocusRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_MOVE_FOCUS_REASON value = default;
-                instance.get_Reason(ref value).ThrowOnError();
+                instance.get_Reason(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2MoveFocusRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Handled(ref value).ThrowOnError();
+                instance.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 

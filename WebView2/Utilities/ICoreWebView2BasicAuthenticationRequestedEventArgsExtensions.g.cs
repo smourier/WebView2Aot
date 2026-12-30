@@ -8,7 +8,7 @@ public static partial class ICoreWebView2BasicAuthenticationRequestedEventArgsEx
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2BasicAuthenticationRequestedEventArgsEx
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Uri(out PWSTR value).ThrowOnError();
+                instance.get_Uri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,7 +34,7 @@ public static partial class ICoreWebView2BasicAuthenticationRequestedEventArgsEx
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Challenge(out PWSTR value).ThrowOnError();
+                instance.get_Challenge(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -45,7 +45,7 @@ public static partial class ICoreWebView2BasicAuthenticationRequestedEventArgsEx
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Response(out ICoreWebView2BasicAuthenticationResponse value).ThrowOnError();
+                instance.get_Response(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2BasicAuthenticationResponse>(value) : null;
             }
         }
@@ -56,8 +56,7 @@ public static partial class ICoreWebView2BasicAuthenticationRequestedEventArgsEx
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Cancel(ref value).ThrowOnError();
+                instance.get_Cancel(out var value).ThrowOnError();
                 return value;
             }
 

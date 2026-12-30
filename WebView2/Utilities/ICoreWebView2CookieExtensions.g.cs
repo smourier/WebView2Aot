@@ -11,7 +11,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Name(out PWSTR value).ThrowOnError();
+                instance.get_Name(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Value(out PWSTR value).ThrowOnError();
+                instance.get_Value(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -41,7 +41,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Domain(out PWSTR value).ThrowOnError();
+                instance.get_Domain(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -52,7 +52,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Path(out PWSTR value).ThrowOnError();
+                instance.get_Path(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -63,8 +63,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_Expires(ref value).ThrowOnError();
+                instance.get_Expires(out var value).ThrowOnError();
                 return value;
             }
 
@@ -82,8 +81,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsHttpOnly(ref value).ThrowOnError();
+                instance.get_IsHttpOnly(out var value).ThrowOnError();
                 return value;
             }
 
@@ -101,8 +99,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_COOKIE_SAME_SITE_KIND value = default;
-                instance.get_SameSite(ref value).ThrowOnError();
+                instance.get_SameSite(out var value).ThrowOnError();
                 return value;
             }
 
@@ -120,8 +117,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsSecure(ref value).ThrowOnError();
+                instance.get_IsSecure(out var value).ThrowOnError();
                 return value;
             }
 
@@ -139,8 +135,7 @@ public static partial class ICoreWebView2CookieExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsSession(ref value).ThrowOnError();
+                instance.get_IsSession(out var value).ThrowOnError();
                 return value;
             }
         }

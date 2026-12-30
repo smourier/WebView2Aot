@@ -6,5 +6,5 @@ public partial interface ICoreWebView2ProcessFailedEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ProcessFailedKind(ref COREWEBVIEW2_PROCESS_FAILED_KIND value);
+    HRESULT get_ProcessFailedKind(out COREWEBVIEW2_PROCESS_FAILED_KIND value);
 }

@@ -6,11 +6,11 @@ public partial interface ICoreWebView2MoveFocusRequestedEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Reason(ref COREWEBVIEW2_MOVE_FOCUS_REASON reason);
+    HRESULT get_Reason(out COREWEBVIEW2_MOVE_FOCUS_REASON reason);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Handled(ref BOOL value);
+    HRESULT get_Handled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

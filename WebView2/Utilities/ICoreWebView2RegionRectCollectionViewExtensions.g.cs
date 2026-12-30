@@ -8,9 +8,7 @@ public static partial class ICoreWebView2RegionRectCollectionViewExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         RECT value;
-        RECT valueNative = default;
-        instance.GetValueAtIndex(index, ref valueNative).ThrowOnError();
-        value = valueNative;
+        instance.GetValueAtIndex(index, out value).ThrowOnError();
         return value;
     }
 
@@ -19,12 +17,10 @@ public static partial class ICoreWebView2RegionRectCollectionViewExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         var list = new List<RECT>();
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            RECT item = default;
-            instance.GetValueAtIndex((uint)i, ref item).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var item).ThrowOnError();
             list.Add(item);
         }
 
@@ -36,12 +32,10 @@ public static partial class ICoreWebView2RegionRectCollectionViewExtensions
         ArgumentNullException.ThrowIfNull(instance);
         ArgumentNullException.ThrowIfNull(action);
 
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            RECT item = default;
-            instance.GetValueAtIndex((uint)i, ref item).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var item).ThrowOnError();
             action(item);
         }
     }
@@ -60,8 +54,7 @@ public static partial class ICoreWebView2RegionRectCollectionViewExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Count(ref value).ThrowOnError();
+                instance.get_Count(out var value).ThrowOnError();
                 return value;
             }
         }

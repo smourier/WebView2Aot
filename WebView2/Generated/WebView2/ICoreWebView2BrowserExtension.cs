@@ -18,7 +18,7 @@ public partial interface ICoreWebView2BrowserExtension
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsEnabled(ref BOOL value);
+    HRESULT get_IsEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

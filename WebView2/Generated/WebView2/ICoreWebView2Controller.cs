@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Controller
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsVisible(ref BOOL isVisible);
+    HRESULT get_IsVisible(out BOOL isVisible);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,7 +14,7 @@ public partial interface ICoreWebView2Controller
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Bounds(ref RECT bounds);
+    HRESULT get_Bounds(out RECT bounds);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -22,7 +22,7 @@ public partial interface ICoreWebView2Controller
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ZoomFactor(ref double zoomFactor);
+    HRESULT get_ZoomFactor(out double zoomFactor);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -78,7 +78,7 @@ public partial interface ICoreWebView2Controller
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ParentWindow(ref HWND parentWindow);
+    HRESULT get_ParentWindow(out HWND parentWindow);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

@@ -6,7 +6,7 @@ public partial interface ICoreWebView2ServiceWorkerRegistrationCollectionView
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Count(ref uint value);
+    HRESULT get_Count(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

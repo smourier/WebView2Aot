@@ -11,8 +11,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsScriptEnabled(ref value).ThrowOnError();
+                instance.get_IsScriptEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -30,8 +29,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsWebMessageEnabled(ref value).ThrowOnError();
+                instance.get_IsWebMessageEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -49,8 +47,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_AreDefaultScriptDialogsEnabled(ref value).ThrowOnError();
+                instance.get_AreDefaultScriptDialogsEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -68,8 +65,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsStatusBarEnabled(ref value).ThrowOnError();
+                instance.get_IsStatusBarEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -87,8 +83,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_AreDevToolsEnabled(ref value).ThrowOnError();
+                instance.get_AreDevToolsEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -106,8 +101,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_AreDefaultContextMenusEnabled(ref value).ThrowOnError();
+                instance.get_AreDefaultContextMenusEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -125,8 +119,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_AreHostObjectsAllowed(ref value).ThrowOnError();
+                instance.get_AreHostObjectsAllowed(out var value).ThrowOnError();
                 return value;
             }
 
@@ -144,8 +137,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsZoomControlEnabled(ref value).ThrowOnError();
+                instance.get_IsZoomControlEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -163,8 +155,7 @@ public static partial class ICoreWebView2SettingsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsBuiltInErrorPageEnabled(ref value).ThrowOnError();
+                instance.get_IsBuiltInErrorPageEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -186,7 +177,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings2>(instance) is not { } typed)
                     return default;
 
-                typed.get_UserAgent(out PWSTR value).ThrowOnError();
+                typed.get_UserAgent(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -212,8 +203,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings3>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_AreBrowserAcceleratorKeysEnabled(ref value).ThrowOnError();
+                typed.get_AreBrowserAcceleratorKeysEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -238,8 +228,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings4>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsPasswordAutosaveEnabled(ref value).ThrowOnError();
+                typed.get_IsPasswordAutosaveEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -264,8 +253,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings4>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsGeneralAutofillEnabled(ref value).ThrowOnError();
+                typed.get_IsGeneralAutofillEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -290,8 +278,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings5>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsPinchZoomEnabled(ref value).ThrowOnError();
+                typed.get_IsPinchZoomEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -316,8 +303,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings6>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsSwipeNavigationEnabled(ref value).ThrowOnError();
+                typed.get_IsSwipeNavigationEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -342,8 +328,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings7>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_PDF_TOOLBAR_ITEMS value = default;
-                typed.get_HiddenPdfToolbarItems(ref value).ThrowOnError();
+                typed.get_HiddenPdfToolbarItems(out var value).ThrowOnError();
                 return value;
             }
 
@@ -368,8 +353,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings8>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsReputationCheckingRequired(ref value).ThrowOnError();
+                typed.get_IsReputationCheckingRequired(out var value).ThrowOnError();
                 return value;
             }
 
@@ -394,8 +378,7 @@ public static partial class ICoreWebView2SettingsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2Settings9>(instance) is not { } typed)
                     return default;
 
-                var value = BOOL.FALSE;
-                typed.get_IsNonClientRegionSupportEnabled(ref value).ThrowOnError();
+                typed.get_IsNonClientRegionSupportEnabled(out var value).ThrowOnError();
                 return value;
             }
 

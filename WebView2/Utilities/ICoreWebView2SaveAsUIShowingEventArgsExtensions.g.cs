@@ -8,7 +8,7 @@ public static partial class ICoreWebView2SaveAsUIShowingEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? value;
-        instance.GetDeferral(out ICoreWebView2Deferral valueNative).ThrowOnError();
+        instance.GetDeferral(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2Deferral>(valueNative) : null;
         return value;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2SaveAsUIShowingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ContentMimeType(out PWSTR value).ThrowOnError();
+                instance.get_ContentMimeType(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,8 +34,7 @@ public static partial class ICoreWebView2SaveAsUIShowingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Cancel(ref value).ThrowOnError();
+                instance.get_Cancel(out var value).ThrowOnError();
                 return value;
             }
 
@@ -53,8 +52,7 @@ public static partial class ICoreWebView2SaveAsUIShowingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_SuppressDefaultDialog(ref value).ThrowOnError();
+                instance.get_SuppressDefaultDialog(out var value).ThrowOnError();
                 return value;
             }
 
@@ -72,7 +70,7 @@ public static partial class ICoreWebView2SaveAsUIShowingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_SaveAsFilePath(out PWSTR value).ThrowOnError();
+                instance.get_SaveAsFilePath(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -91,8 +89,7 @@ public static partial class ICoreWebView2SaveAsUIShowingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_AllowReplace(ref value).ThrowOnError();
+                instance.get_AllowReplace(out var value).ThrowOnError();
                 return value;
             }
 
@@ -110,8 +107,7 @@ public static partial class ICoreWebView2SaveAsUIShowingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_SAVE_AS_KIND value = default;
-                instance.get_Kind(ref value).ThrowOnError();
+                instance.get_Kind(out var value).ThrowOnError();
                 return value;
             }
 

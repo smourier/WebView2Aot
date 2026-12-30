@@ -480,16 +480,19 @@ public partial class WrapperGenerator(BuilderContext context, Generator generato
         switch (parameter.Keyword)
         {
             case GeneratedParameter._outKeyword when typeName == FullName.PWSTR.Name:
-                return new OutputValue("string?", $"out PWSTR {local}", $"{local}.ToStringAndDispose()", null);
+                return new OutputValue("string?", $"out var {local}", $"{local}.ToStringAndDispose()", null);
 
             case GeneratedParameter._outKeyword when IsStream(typeName):
-                return new OutputValue("Stream?", $"out IStream {local}", $"{local} != null ? new {_directNUtilities}StreamOnIStream({local}, true) : null", null, true);
+                return new OutputValue("Stream?", $"out var {local}", $"{local} != null ? new {_directNUtilities}StreamOnIStream({local}, true) : null", null, true);
 
             case GeneratedParameter._outKeyword when IsComInterface(typeName):
-                return new OutputValue(GetComObjectTypeName(typeName), $"out {typeName} {local}", GetComObjectExpression(typeName, local), null, true);
+                return new OutputValue(GetComObjectTypeName(typeName), $"out var {local}", GetComObjectExpression(typeName, local), null, true);
+
+            case GeneratedParameter._outKeyword when typeName == _boolTypeName:
+                return new OutputValue("bool", $"out var {local}", local, null);
 
             case GeneratedParameter._outKeyword:
-                return new OutputValue(typeName, $"out {typeName} {local}", local, null);
+                return new OutputValue(typeName, $"out var {local}", local, null);
 
             case GeneratedParameter._refKeyword when typeName == _boolTypeName:
                 return new OutputValue("bool", $"ref {local}", local, $"var {local} = BOOL.FALSE;");
@@ -1001,6 +1004,8 @@ public partial class WrapperGenerator(BuilderContext context, Generator generato
         if (!isBoolOutput(moveNextSignature) || !isBoolOutput(hasCurrentSignature))
             return null;
 
+        var hasCurrent = GetOutputValue(hasCurrentSignature.Parameters[0], "hasCurrent")!;
+        var hasNext = GetOutputValue(moveNextSignature.Parameters[0], "hasNext")!;
         var values = getCurrentSignature.Parameters.Count == 1 ?
             [GetItemOutputValue(getCurrentSignature.Parameters[0], _itemLocal)] :
             getCurrentSignature.Parameters.Select((p, i) => GetOutputValue(p, _itemLocal + i + _nativeLocalSuffix)).ToList();
@@ -1025,9 +1030,13 @@ public partial class WrapperGenerator(BuilderContext context, Generator generato
             iw.WriteLine("while (true)");
             iw.WriteLine("{");
             iw.Indent++;
-            iw.WriteLine("var hasCurrent = BOOL.FALSE;");
-            iw.WriteLine($"instance.{hasCurrentSignature.Name}(ref hasCurrent).ThrowOnError();");
-            iw.WriteLine("if (!hasCurrent)");
+            if (hasCurrent.Prologue != null)
+            {
+                iw.WriteLine(hasCurrent.Prologue);
+            }
+
+            iw.WriteLine($"instance.{hasCurrentSignature.Name}({hasCurrent.Argument}).ThrowOnError();");
+            iw.WriteLine($"if (!{hasCurrent.Expression})");
             iw.Indent++;
             iw.WriteLine("break;");
             iw.Indent--;
@@ -1044,9 +1053,13 @@ public partial class WrapperGenerator(BuilderContext context, Generator generato
             WriteItemAssignment(iw, itemExpression);
             writeBody();
             WriteBlankLine(iw);
-            iw.WriteLine("var hasNext = BOOL.FALSE;");
-            iw.WriteLine($"instance.{moveNextSignature.Name}(ref hasNext).ThrowOnError();");
-            iw.WriteLine("if (!hasNext)");
+            if (hasNext.Prologue != null)
+            {
+                iw.WriteLine(hasNext.Prologue);
+            }
+
+            iw.WriteLine($"instance.{moveNextSignature.Name}({hasNext.Argument}).ThrowOnError();");
+            iw.WriteLine($"if (!{hasNext.Expression})");
             iw.Indent++;
             iw.WriteLine("break;");
             iw.Indent--;
@@ -1056,7 +1069,7 @@ public partial class WrapperGenerator(BuilderContext context, Generator generato
 
         static bool isBoolOutput(MethodSignature signature) =>
             signature.Parameters.Count == 1 &&
-            signature.Parameters[0].Keyword == GeneratedParameter._refKeyword &&
+            signature.Parameters[0].Keyword is GeneratedParameter._refKeyword or GeneratedParameter._outKeyword &&
             signature.Parameters[0].TypeName == _boolTypeName;
     }
 

@@ -8,7 +8,7 @@ public static partial class ICoreWebView2ScreenCaptureStartingEventArgsExtension
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? value;
-        instance.GetDeferral(out ICoreWebView2Deferral valueNative).ThrowOnError();
+        instance.GetDeferral(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2Deferral>(valueNative) : null;
         return value;
     }
@@ -23,8 +23,7 @@ public static partial class ICoreWebView2ScreenCaptureStartingEventArgsExtension
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Cancel(ref value).ThrowOnError();
+                instance.get_Cancel(out var value).ThrowOnError();
                 return value;
             }
 
@@ -42,8 +41,7 @@ public static partial class ICoreWebView2ScreenCaptureStartingEventArgsExtension
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Handled(ref value).ThrowOnError();
+                instance.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -61,7 +59,7 @@ public static partial class ICoreWebView2ScreenCaptureStartingEventArgsExtension
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_OriginalSourceFrameInfo(out ICoreWebView2FrameInfo value).ThrowOnError();
+                instance.get_OriginalSourceFrameInfo(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2FrameInfo>(value) : null;
             }
         }

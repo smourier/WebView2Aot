@@ -11,8 +11,7 @@ public static partial class ICoreWebView2FileSystemHandleExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_FILE_SYSTEM_HANDLE_KIND value = default;
-                instance.get_Kind(ref value).ThrowOnError();
+                instance.get_Kind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,7 +22,7 @@ public static partial class ICoreWebView2FileSystemHandleExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Path(out PWSTR value).ThrowOnError();
+                instance.get_Path(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,8 +33,7 @@ public static partial class ICoreWebView2FileSystemHandleExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION value = default;
-                instance.get_Permission(ref value).ThrowOnError();
+                instance.get_Permission(out var value).ThrowOnError();
                 return value;
             }
         }

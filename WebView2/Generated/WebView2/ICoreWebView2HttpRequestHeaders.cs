@@ -14,7 +14,7 @@ public partial interface ICoreWebView2HttpRequestHeaders
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT Contains(PWSTR name, ref BOOL value);
+    HRESULT Contains(PWSTR name, out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

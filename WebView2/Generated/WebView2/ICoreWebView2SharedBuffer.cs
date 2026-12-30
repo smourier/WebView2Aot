@@ -6,7 +6,7 @@ public partial interface ICoreWebView2SharedBuffer
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Size(ref ulong value);
+    HRESULT get_Size(out ulong value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -18,7 +18,7 @@ public partial interface ICoreWebView2SharedBuffer
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_FileMappingHandle(ref HANDLE value);
+    HRESULT get_FileMappingHandle(out HANDLE value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

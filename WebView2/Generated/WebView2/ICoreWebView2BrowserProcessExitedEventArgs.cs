@@ -6,9 +6,9 @@ public partial interface ICoreWebView2BrowserProcessExitedEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_BrowserProcessExitKind(ref COREWEBVIEW2_BROWSER_PROCESS_EXIT_KIND value);
+    HRESULT get_BrowserProcessExitKind(out COREWEBVIEW2_BROWSER_PROCESS_EXIT_KIND value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_BrowserProcessId(ref uint value);
+    HRESULT get_BrowserProcessId(out uint value);
 }

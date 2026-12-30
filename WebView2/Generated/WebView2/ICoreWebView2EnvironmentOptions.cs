@@ -30,7 +30,7 @@ public partial interface ICoreWebView2EnvironmentOptions
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AllowSingleSignOnUsingOSPrimaryAccount(ref BOOL allow);
+    HRESULT get_AllowSingleSignOnUsingOSPrimaryAccount(out BOOL allow);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

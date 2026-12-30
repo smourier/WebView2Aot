@@ -14,7 +14,7 @@ public partial interface ICoreWebView2ControllerOptions
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsInPrivateModeEnabled(ref BOOL value);
+    HRESULT get_IsInPrivateModeEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

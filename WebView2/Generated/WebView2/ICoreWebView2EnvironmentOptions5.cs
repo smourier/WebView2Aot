@@ -6,7 +6,7 @@ public partial interface ICoreWebView2EnvironmentOptions5
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_EnableTrackingPrevention(ref BOOL value);
+    HRESULT get_EnableTrackingPrevention(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

@@ -14,7 +14,7 @@ public partial interface ICoreWebView2FindOptions
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsCaseSensitive(ref BOOL value);
+    HRESULT get_IsCaseSensitive(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -22,7 +22,7 @@ public partial interface ICoreWebView2FindOptions
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ShouldHighlightAllMatches(ref BOOL value);
+    HRESULT get_ShouldHighlightAllMatches(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -30,7 +30,7 @@ public partial interface ICoreWebView2FindOptions
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ShouldMatchWord(ref BOOL value);
+    HRESULT get_ShouldMatchWord(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -38,7 +38,7 @@ public partial interface ICoreWebView2FindOptions
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_SuppressDefaultFindDialog(ref BOOL value);
+    HRESULT get_SuppressDefaultFindDialog(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

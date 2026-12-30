@@ -6,5 +6,5 @@ public partial interface ICoreWebView2NavigationCompletedEventArgs2 : ICoreWebVi
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HttpStatusCode(ref int value);
+    HRESULT get_HttpStatusCode(out int value);
 }

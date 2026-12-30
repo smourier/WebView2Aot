@@ -26,7 +26,7 @@ public partial interface ICoreWebView2Cookie
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Expires(ref double expires);
+    HRESULT get_Expires(out double expires);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -34,7 +34,7 @@ public partial interface ICoreWebView2Cookie
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsHttpOnly(ref BOOL isHttpOnly);
+    HRESULT get_IsHttpOnly(out BOOL isHttpOnly);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -42,7 +42,7 @@ public partial interface ICoreWebView2Cookie
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_SameSite(ref COREWEBVIEW2_COOKIE_SAME_SITE_KIND sameSite);
+    HRESULT get_SameSite(out COREWEBVIEW2_COOKIE_SAME_SITE_KIND sameSite);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -50,7 +50,7 @@ public partial interface ICoreWebView2Cookie
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsSecure(ref BOOL isSecure);
+    HRESULT get_IsSecure(out BOOL isSecure);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -58,5 +58,5 @@ public partial interface ICoreWebView2Cookie
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsSession(ref BOOL isSession);
+    HRESULT get_IsSession(out BOOL isSession);
 }

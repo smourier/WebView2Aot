@@ -6,7 +6,7 @@ public partial interface ICoreWebView2CompositionController4 : ICoreWebView2Comp
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT GetNonClientRegionAtPoint(POINT point, ref COREWEBVIEW2_NON_CLIENT_REGION_KIND value);
+    HRESULT GetNonClientRegionAtPoint(POINT point, out COREWEBVIEW2_NON_CLIENT_REGION_KIND value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

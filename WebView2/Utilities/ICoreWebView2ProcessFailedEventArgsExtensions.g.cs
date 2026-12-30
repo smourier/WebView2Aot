@@ -11,8 +11,7 @@ public static partial class ICoreWebView2ProcessFailedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_PROCESS_FAILED_KIND value = default;
-                instance.get_ProcessFailedKind(ref value).ThrowOnError();
+                instance.get_ProcessFailedKind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -27,8 +26,7 @@ public static partial class ICoreWebView2ProcessFailedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ProcessFailedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                COREWEBVIEW2_PROCESS_FAILED_REASON value = default;
-                typed.get_Reason(ref value).ThrowOnError();
+                typed.get_Reason(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -43,8 +41,7 @@ public static partial class ICoreWebView2ProcessFailedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ProcessFailedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                int value = default;
-                typed.get_ExitCode(ref value).ThrowOnError();
+                typed.get_ExitCode(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -59,7 +56,7 @@ public static partial class ICoreWebView2ProcessFailedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ProcessFailedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                typed.get_ProcessDescription(out PWSTR value).ThrowOnError();
+                typed.get_ProcessDescription(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -74,7 +71,7 @@ public static partial class ICoreWebView2ProcessFailedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ProcessFailedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                typed.get_FrameInfosForFailedProcess(out ICoreWebView2FrameInfoCollection value).ThrowOnError();
+                typed.get_FrameInfosForFailedProcess(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2FrameInfoCollection>(value) : null;
             }
         }
@@ -89,7 +86,7 @@ public static partial class ICoreWebView2ProcessFailedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ProcessFailedEventArgs3>(instance) is not { } typed)
                     return default;
 
-                typed.get_FailureSourceModulePath(out PWSTR value).ThrowOnError();
+                typed.get_FailureSourceModulePath(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -104,7 +101,7 @@ public static partial class ICoreWebView2ProcessFailedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2ProcessFailedEventArgs4>(instance) is not { } typed)
                     return default;
 
-                typed.get_CrashReport(out ICoreWebView2CrashReport value).ThrowOnError();
+                typed.get_CrashReport(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2CrashReport>(value) : null;
             }
         }

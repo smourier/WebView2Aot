@@ -14,7 +14,7 @@ public partial interface ICoreWebView2PrintSettings2 : ICoreWebView2PrintSetting
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PagesPerSide(ref int value);
+    HRESULT get_PagesPerSide(out int value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -22,7 +22,7 @@ public partial interface ICoreWebView2PrintSettings2 : ICoreWebView2PrintSetting
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Copies(ref int value);
+    HRESULT get_Copies(out int value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -30,7 +30,7 @@ public partial interface ICoreWebView2PrintSettings2 : ICoreWebView2PrintSetting
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Collation(ref COREWEBVIEW2_PRINT_COLLATION value);
+    HRESULT get_Collation(out COREWEBVIEW2_PRINT_COLLATION value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -38,7 +38,7 @@ public partial interface ICoreWebView2PrintSettings2 : ICoreWebView2PrintSetting
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ColorMode(ref COREWEBVIEW2_PRINT_COLOR_MODE value);
+    HRESULT get_ColorMode(out COREWEBVIEW2_PRINT_COLOR_MODE value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -46,7 +46,7 @@ public partial interface ICoreWebView2PrintSettings2 : ICoreWebView2PrintSetting
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Duplex(ref COREWEBVIEW2_PRINT_DUPLEX value);
+    HRESULT get_Duplex(out COREWEBVIEW2_PRINT_DUPLEX value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -54,7 +54,7 @@ public partial interface ICoreWebView2PrintSettings2 : ICoreWebView2PrintSetting
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_MediaSize(ref COREWEBVIEW2_PRINT_MEDIA_SIZE value);
+    HRESULT get_MediaSize(out COREWEBVIEW2_PRINT_MEDIA_SIZE value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

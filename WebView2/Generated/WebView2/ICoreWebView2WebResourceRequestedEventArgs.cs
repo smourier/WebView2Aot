@@ -22,5 +22,5 @@ public partial interface ICoreWebView2WebResourceRequestedEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ResourceContext(ref COREWEBVIEW2_WEB_RESOURCE_CONTEXT context);
+    HRESULT get_ResourceContext(out COREWEBVIEW2_WEB_RESOURCE_CONTEXT context);
 }

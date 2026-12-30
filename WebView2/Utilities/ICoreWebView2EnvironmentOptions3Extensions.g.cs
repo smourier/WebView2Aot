@@ -11,8 +11,7 @@ public static partial class ICoreWebView2EnvironmentOptions3Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsCustomCrashReportingEnabled(ref value).ThrowOnError();
+                instance.get_IsCustomCrashReportingEnabled(out var value).ThrowOnError();
                 return value;
             }
 

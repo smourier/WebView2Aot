@@ -11,8 +11,7 @@ public static partial class ICoreWebView2EnvironmentOptions6Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_AreBrowserExtensionsEnabled(ref value).ThrowOnError();
+                instance.get_AreBrowserExtensionsEnabled(out var value).ThrowOnError();
                 return value;
             }
 

@@ -14,11 +14,11 @@ public partial interface ICoreWebView2LaunchingExternalUriSchemeEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsUserInitiated(ref BOOL value);
+    HRESULT get_IsUserInitiated(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Cancel(ref BOOL value);
+    HRESULT get_Cancel(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

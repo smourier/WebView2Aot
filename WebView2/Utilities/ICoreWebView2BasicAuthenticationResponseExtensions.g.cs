@@ -11,7 +11,7 @@ public static partial class ICoreWebView2BasicAuthenticationResponseExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_UserName(out PWSTR value).ThrowOnError();
+                instance.get_UserName(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -30,7 +30,7 @@ public static partial class ICoreWebView2BasicAuthenticationResponseExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Password(out PWSTR value).ThrowOnError();
+                instance.get_Password(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 

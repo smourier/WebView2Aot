@@ -11,7 +11,7 @@ public static partial class ICoreWebView2DevToolsProtocolEventReceivedEventArgsE
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ParameterObjectAsJson(out PWSTR value).ThrowOnError();
+                instance.get_ParameterObjectAsJson(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -26,7 +26,7 @@ public static partial class ICoreWebView2DevToolsProtocolEventReceivedEventArgsE
                 if (WebView2Utilities.GetInterface<ICoreWebView2DevToolsProtocolEventReceivedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                typed.get_SessionId(out PWSTR value).ThrowOnError();
+                typed.get_SessionId(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }

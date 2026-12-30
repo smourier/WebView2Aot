@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Profile9 : ICoreWebView2Profile8
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AreWebViewScriptApisEnabledForServiceWorkers(ref BOOL value);
+    HRESULT get_AreWebViewScriptApisEnabledForServiceWorkers(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

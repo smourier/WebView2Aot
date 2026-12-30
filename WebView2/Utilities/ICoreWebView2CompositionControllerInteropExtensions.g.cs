@@ -67,7 +67,7 @@ public static partial class ICoreWebView2CompositionControllerInteropExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_AutomationProvider(out IUnknown value).ThrowOnError();
+                instance.get_AutomationProvider(out var value).ThrowOnError();
                 return value != null ? new ComObject<IUnknown>(value) : null;
             }
         }
@@ -78,7 +78,7 @@ public static partial class ICoreWebView2CompositionControllerInteropExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_RootVisualTarget(out IUnknown value).ThrowOnError();
+                instance.get_RootVisualTarget(out var value).ThrowOnError();
                 return value != null ? new ComObject<IUnknown>(value) : null;
             }
 

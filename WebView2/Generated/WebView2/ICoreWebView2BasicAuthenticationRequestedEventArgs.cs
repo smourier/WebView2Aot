@@ -18,7 +18,7 @@ public partial interface ICoreWebView2BasicAuthenticationRequestedEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Cancel(ref BOOL cancel);
+    HRESULT get_Cancel(out BOOL cancel);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

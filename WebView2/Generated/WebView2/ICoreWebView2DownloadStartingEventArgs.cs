@@ -10,7 +10,7 @@ public partial interface ICoreWebView2DownloadStartingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Cancel(ref BOOL cancel);
+    HRESULT get_Cancel(out BOOL cancel);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -26,7 +26,7 @@ public partial interface ICoreWebView2DownloadStartingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Handled(ref BOOL handled);
+    HRESULT get_Handled(out BOOL handled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

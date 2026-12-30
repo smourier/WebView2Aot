@@ -6,5 +6,5 @@ public partial interface ICoreWebView2DOMContentLoadedEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_NavigationId(ref ulong value);
+    HRESULT get_NavigationId(out ulong value);
 }

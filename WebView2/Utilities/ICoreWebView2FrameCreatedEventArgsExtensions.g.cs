@@ -11,7 +11,7 @@ public static partial class ICoreWebView2FrameCreatedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Frame(out ICoreWebView2Frame value).ThrowOnError();
+                instance.get_Frame(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2Frame>(value) : null;
             }
         }

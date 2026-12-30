@@ -6,7 +6,7 @@ public partial interface ICoreWebView2ControllerOptions4 : ICoreWebView2Controll
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AllowHostInputProcessing(ref BOOL value);
+    HRESULT get_AllowHostInputProcessing(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

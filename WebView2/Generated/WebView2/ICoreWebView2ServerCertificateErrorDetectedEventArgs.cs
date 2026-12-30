@@ -6,7 +6,7 @@ public partial interface ICoreWebView2ServerCertificateErrorDetectedEventArgs
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ErrorStatus(ref COREWEBVIEW2_WEB_ERROR_STATUS value);
+    HRESULT get_ErrorStatus(out COREWEBVIEW2_WEB_ERROR_STATUS value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -18,7 +18,7 @@ public partial interface ICoreWebView2ServerCertificateErrorDetectedEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Action(ref COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION value);
+    HRESULT get_Action(out COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

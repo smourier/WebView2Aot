@@ -11,8 +11,7 @@ public static partial class ICoreWebView2EnvironmentOptions5Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_EnableTrackingPrevention(ref value).ThrowOnError();
+                instance.get_EnableTrackingPrevention(out var value).ThrowOnError();
                 return value;
             }
 

@@ -31,7 +31,7 @@ public static partial class ICoreWebView2DedicatedWorkerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ScriptUri(out PWSTR value).ThrowOnError();
+                instance.get_ScriptUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }

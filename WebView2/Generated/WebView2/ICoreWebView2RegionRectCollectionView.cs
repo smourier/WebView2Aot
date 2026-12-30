@@ -6,9 +6,9 @@ public partial interface ICoreWebView2RegionRectCollectionView
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Count(ref uint value);
+    HRESULT get_Count(out uint value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT GetValueAtIndex(uint index, ref RECT value);
+    HRESULT GetValueAtIndex(uint index, out RECT value);
 }

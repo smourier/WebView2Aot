@@ -11,8 +11,7 @@ public static partial class ICoreWebView2SourceChangedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsNewDocument(ref value).ThrowOnError();
+                instance.get_IsNewDocument(out var value).ThrowOnError();
                 return value;
             }
         }

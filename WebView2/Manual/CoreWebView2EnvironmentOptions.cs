@@ -72,7 +72,7 @@ public partial class CoreWebView2EnvironmentOptions :
     }
 
     public HRESULT get_AdditionalBrowserArguments(out PWSTR value) => GetProperty(out value);
-    public HRESULT get_AllowSingleSignOnUsingOSPrimaryAccount(ref BOOL allow) => GetProperty(ref allow);
+    public HRESULT get_AllowSingleSignOnUsingOSPrimaryAccount(out BOOL allow) => GetProperty(out allow);
     public HRESULT get_Language(out PWSTR value) => GetProperty(out value);
     public HRESULT get_TargetCompatibleBrowserVersion(out PWSTR value) => GetProperty(out value);
     public HRESULT put_AdditionalBrowserArguments(PWSTR value) => SetProperty(value);
@@ -81,11 +81,11 @@ public partial class CoreWebView2EnvironmentOptions :
     public HRESULT put_TargetCompatibleBrowserVersion(PWSTR value) => SetProperty(value);
 
     // ICoreWebView2EnvironmentOptions2
-    public HRESULT get_ExclusiveUserDataFolderAccess(ref BOOL value) => GetProperty(ref value);
+    public HRESULT get_ExclusiveUserDataFolderAccess(out BOOL value) => GetProperty(out value);
     public HRESULT put_ExclusiveUserDataFolderAccess(BOOL value) => SetProperty(value);
 
     // ICoreWebView2EnvironmentOptions3
-    public HRESULT get_IsCustomCrashReportingEnabled(ref BOOL value) => GetProperty(ref value);
+    public HRESULT get_IsCustomCrashReportingEnabled(out BOOL value) => GetProperty(out value);
     public HRESULT put_IsCustomCrashReportingEnabled(BOOL value) => SetProperty(value);
 
     // ICoreWebView2EnvironmentOptions4
@@ -118,20 +118,20 @@ public partial class CoreWebView2EnvironmentOptions :
     }
 
     // ICoreWebView2EnvironmentOptions5
-    public HRESULT get_EnableTrackingPrevention(ref BOOL value) => GetProperty(ref value);
+    public HRESULT get_EnableTrackingPrevention(out BOOL value) => GetProperty(out value);
     public HRESULT put_EnableTrackingPrevention(BOOL value) => SetProperty(value);
 
     // ICoreWebView2EnvironmentOptions6
-    public HRESULT get_AreBrowserExtensionsEnabled(ref BOOL value) => GetProperty(ref value);
+    public HRESULT get_AreBrowserExtensionsEnabled(out BOOL value) => GetProperty(out value);
     public HRESULT put_AreBrowserExtensionsEnabled(BOOL value) => SetProperty(value);
 
     // ICoreWebView2EnvironmentOptions7
-    public HRESULT get_ChannelSearchKind(ref COREWEBVIEW2_CHANNEL_SEARCH_KIND value) => GetProperty(ref value);
+    public HRESULT get_ChannelSearchKind(out COREWEBVIEW2_CHANNEL_SEARCH_KIND value) => GetProperty(out value);
     public HRESULT put_ChannelSearchKind(COREWEBVIEW2_CHANNEL_SEARCH_KIND value) => SetProperty(value);
-    public HRESULT get_ReleaseChannels(ref COREWEBVIEW2_RELEASE_CHANNELS value) => GetProperty(ref value);
+    public HRESULT get_ReleaseChannels(out COREWEBVIEW2_RELEASE_CHANNELS value) => GetProperty(out value);
     public HRESULT put_ReleaseChannels(COREWEBVIEW2_RELEASE_CHANNELS value) => SetProperty(value);
 
     // ICoreWebView2EnvironmentOptions8
-    public HRESULT get_ScrollBarStyle(ref COREWEBVIEW2_SCROLLBAR_STYLE value) => GetProperty(ref value);
+    public HRESULT get_ScrollBarStyle(out COREWEBVIEW2_SCROLLBAR_STYLE value) => GetProperty(out value);
     public HRESULT put_ScrollBarStyle(COREWEBVIEW2_SCROLLBAR_STYLE value) => SetProperty(value);
 }

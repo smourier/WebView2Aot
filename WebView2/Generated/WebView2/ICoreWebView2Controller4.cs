@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Controller4 : ICoreWebView2Controller3
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AllowExternalDrop(ref BOOL value);
+    HRESULT get_AllowExternalDrop(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

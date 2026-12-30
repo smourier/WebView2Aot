@@ -11,7 +11,7 @@ public static partial class ICoreWebView2WebResourceResponseExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Content(out IStream value).ThrowOnError();
+                instance.get_Content(out var value).ThrowOnError();
                 return value != null ? new DirectN.Extensions.Utilities.StreamOnIStream(value, true) : null;
             }
 
@@ -29,7 +29,7 @@ public static partial class ICoreWebView2WebResourceResponseExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Headers(out ICoreWebView2HttpResponseHeaders value).ThrowOnError();
+                instance.get_Headers(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2HttpResponseHeaders>(value) : null;
             }
         }
@@ -40,8 +40,7 @@ public static partial class ICoreWebView2WebResourceResponseExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_StatusCode(ref value).ThrowOnError();
+                instance.get_StatusCode(out var value).ThrowOnError();
                 return value;
             }
 
@@ -59,7 +58,7 @@ public static partial class ICoreWebView2WebResourceResponseExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ReasonPhrase(out PWSTR value).ThrowOnError();
+                instance.get_ReasonPhrase(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 

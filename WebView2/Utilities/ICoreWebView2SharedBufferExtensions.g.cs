@@ -11,8 +11,7 @@ public static partial class ICoreWebView2SharedBufferExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                ulong value = default;
-                instance.get_Size(ref value).ThrowOnError();
+                instance.get_Size(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,7 +22,7 @@ public static partial class ICoreWebView2SharedBufferExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Buffer(out nint value).ThrowOnError();
+                instance.get_Buffer(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -34,8 +33,7 @@ public static partial class ICoreWebView2SharedBufferExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                HANDLE value = default;
-                instance.get_FileMappingHandle(ref value).ThrowOnError();
+                instance.get_FileMappingHandle(out var value).ThrowOnError();
                 return value;
             }
         }

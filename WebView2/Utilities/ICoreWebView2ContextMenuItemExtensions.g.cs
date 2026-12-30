@@ -11,7 +11,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Name(out PWSTR value).ThrowOnError();
+                instance.get_Name(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -22,7 +22,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Label(out PWSTR value).ThrowOnError();
+                instance.get_Label(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -33,8 +33,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_CommandId(ref value).ThrowOnError();
+                instance.get_CommandId(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -45,7 +44,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ShortcutKeyDescription(out PWSTR value).ThrowOnError();
+                instance.get_ShortcutKeyDescription(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -56,7 +55,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Icon(out IStream value).ThrowOnError();
+                instance.get_Icon(out var value).ThrowOnError();
                 return value != null ? new DirectN.Extensions.Utilities.StreamOnIStream(value, true) : null;
             }
         }
@@ -67,8 +66,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND value = default;
-                instance.get_Kind(ref value).ThrowOnError();
+                instance.get_Kind(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -79,8 +77,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsEnabled(ref value).ThrowOnError();
+                instance.get_IsEnabled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -98,8 +95,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsChecked(ref value).ThrowOnError();
+                instance.get_IsChecked(out var value).ThrowOnError();
                 return value;
             }
 
@@ -117,7 +113,7 @@ public static partial class ICoreWebView2ContextMenuItemExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Children(out ICoreWebView2ContextMenuItemCollection value).ThrowOnError();
+                instance.get_Children(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ContextMenuItemCollection>(value) : null;
             }
         }

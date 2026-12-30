@@ -7,7 +7,7 @@ public static partial class ICoreWebView2HttpHeadersCollectionIteratorExtensions
     {
         ArgumentNullException.ThrowIfNull(instance);
 
-        var hr = instance.GetCurrentHeader(out PWSTR nameNative, out PWSTR valueNative).ThrowOnError(throwOnError);
+        var hr = instance.GetCurrentHeader(out var nameNative, out var valueNative).ThrowOnError(throwOnError);
         name = nameNative.ToStringAndDispose();
         value = valueNative.ToStringAndDispose();
         return hr;
@@ -18,8 +18,7 @@ public static partial class ICoreWebView2HttpHeadersCollectionIteratorExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         bool hasNext;
-        var hasNextNative = BOOL.FALSE;
-        instance.MoveNext(ref hasNextNative).ThrowOnError();
+        instance.MoveNext(out var hasNextNative).ThrowOnError();
         hasNext = hasNextNative;
         return hasNext;
     }
@@ -31,17 +30,15 @@ public static partial class ICoreWebView2HttpHeadersCollectionIteratorExtensions
         var list = new List<KeyValuePair<string?, string?>>();
         while (true)
         {
-            var hasCurrent = BOOL.FALSE;
-            instance.get_HasCurrentHeader(ref hasCurrent).ThrowOnError();
+            instance.get_HasCurrentHeader(out var hasCurrent).ThrowOnError();
             if (!hasCurrent)
                 break;
 
-            instance.GetCurrentHeader(out PWSTR item0Native, out PWSTR item1Native).ThrowOnError();
+            instance.GetCurrentHeader(out var item0Native, out var item1Native).ThrowOnError();
             var item = new KeyValuePair<string?, string?>(item0Native.ToStringAndDispose(), item1Native.ToStringAndDispose());
             list.Add(item);
 
-            var hasNext = BOOL.FALSE;
-            instance.MoveNext(ref hasNext).ThrowOnError();
+            instance.MoveNext(out var hasNext).ThrowOnError();
             if (!hasNext)
                 break;
         }
@@ -56,17 +53,15 @@ public static partial class ICoreWebView2HttpHeadersCollectionIteratorExtensions
 
         while (true)
         {
-            var hasCurrent = BOOL.FALSE;
-            instance.get_HasCurrentHeader(ref hasCurrent).ThrowOnError();
+            instance.get_HasCurrentHeader(out var hasCurrent).ThrowOnError();
             if (!hasCurrent)
                 break;
 
-            instance.GetCurrentHeader(out PWSTR item0Native, out PWSTR item1Native).ThrowOnError();
+            instance.GetCurrentHeader(out var item0Native, out var item1Native).ThrowOnError();
             var item = new KeyValuePair<string?, string?>(item0Native.ToStringAndDispose(), item1Native.ToStringAndDispose());
             action(item);
 
-            var hasNext = BOOL.FALSE;
-            instance.MoveNext(ref hasNext).ThrowOnError();
+            instance.MoveNext(out var hasNext).ThrowOnError();
             if (!hasNext)
                 break;
         }
@@ -88,8 +83,7 @@ public static partial class ICoreWebView2HttpHeadersCollectionIteratorExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_HasCurrentHeader(ref value).ThrowOnError();
+                instance.get_HasCurrentHeader(out var value).ThrowOnError();
                 return value;
             }
         }

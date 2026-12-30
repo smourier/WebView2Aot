@@ -8,7 +8,7 @@ public static partial class ICoreWebView2NewWindowRequestedEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2NewWindowRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Uri(out PWSTR value).ThrowOnError();
+                instance.get_Uri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,7 +34,7 @@ public static partial class ICoreWebView2NewWindowRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_NewWindow(out ICoreWebView2 value).ThrowOnError();
+                instance.get_NewWindow(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2>(value) : null;
             }
 
@@ -52,8 +52,7 @@ public static partial class ICoreWebView2NewWindowRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Handled(ref value).ThrowOnError();
+                instance.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 
@@ -71,8 +70,7 @@ public static partial class ICoreWebView2NewWindowRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsUserInitiated(ref value).ThrowOnError();
+                instance.get_IsUserInitiated(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -83,7 +81,7 @@ public static partial class ICoreWebView2NewWindowRequestedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_WindowFeatures(out ICoreWebView2WindowFeatures value).ThrowOnError();
+                instance.get_WindowFeatures(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2WindowFeatures>(value) : null;
             }
         }
@@ -98,7 +96,7 @@ public static partial class ICoreWebView2NewWindowRequestedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2NewWindowRequestedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                typed.get_Name(out PWSTR value).ThrowOnError();
+                typed.get_Name(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -113,7 +111,7 @@ public static partial class ICoreWebView2NewWindowRequestedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2NewWindowRequestedEventArgs3>(instance) is not { } typed)
                     return default;
 
-                typed.get_OriginalSourceFrameInfo(out ICoreWebView2FrameInfo value).ThrowOnError();
+                typed.get_OriginalSourceFrameInfo(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2FrameInfo>(value) : null;
             }
         }

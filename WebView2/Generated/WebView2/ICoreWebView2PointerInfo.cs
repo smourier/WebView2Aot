@@ -6,7 +6,7 @@ public partial interface ICoreWebView2PointerInfo
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PointerKind(ref uint pointerKind);
+    HRESULT get_PointerKind(out uint pointerKind);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,7 +14,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PointerId(ref uint pointerId);
+    HRESULT get_PointerId(out uint pointerId);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -22,7 +22,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_FrameId(ref uint frameId);
+    HRESULT get_FrameId(out uint frameId);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -30,7 +30,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PointerFlags(ref uint pointerFlags);
+    HRESULT get_PointerFlags(out uint pointerFlags);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -38,7 +38,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PointerDeviceRect(ref RECT pointerDeviceRect);
+    HRESULT get_PointerDeviceRect(out RECT pointerDeviceRect);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -46,7 +46,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_DisplayRect(ref RECT displayRect);
+    HRESULT get_DisplayRect(out RECT displayRect);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -54,7 +54,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PixelLocation(ref POINT pixelLocation);
+    HRESULT get_PixelLocation(out POINT pixelLocation);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -62,7 +62,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HimetricLocation(ref POINT himetricLocation);
+    HRESULT get_HimetricLocation(out POINT himetricLocation);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -70,7 +70,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PixelLocationRaw(ref POINT pixelLocationRaw);
+    HRESULT get_PixelLocationRaw(out POINT pixelLocationRaw);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -78,7 +78,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HimetricLocationRaw(ref POINT himetricLocationRaw);
+    HRESULT get_HimetricLocationRaw(out POINT himetricLocationRaw);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -86,7 +86,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Time(ref uint time);
+    HRESULT get_Time(out uint time);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -94,7 +94,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HistoryCount(ref uint historyCount);
+    HRESULT get_HistoryCount(out uint historyCount);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -102,7 +102,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_InputData(ref int inputData);
+    HRESULT get_InputData(out int inputData);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -110,7 +110,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_KeyStates(ref uint keyStates);
+    HRESULT get_KeyStates(out uint keyStates);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -118,7 +118,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PerformanceCount(ref ulong performanceCount);
+    HRESULT get_PerformanceCount(out ulong performanceCount);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -126,7 +126,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ButtonChangeKind(ref int buttonChangeKind);
+    HRESULT get_ButtonChangeKind(out int buttonChangeKind);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -134,7 +134,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PenFlags(ref uint penFLags);
+    HRESULT get_PenFlags(out uint penFLags);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -142,7 +142,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PenMask(ref uint penMask);
+    HRESULT get_PenMask(out uint penMask);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -150,7 +150,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PenPressure(ref uint penPressure);
+    HRESULT get_PenPressure(out uint penPressure);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -158,7 +158,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PenRotation(ref uint penRotation);
+    HRESULT get_PenRotation(out uint penRotation);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -166,7 +166,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PenTiltX(ref int penTiltX);
+    HRESULT get_PenTiltX(out int penTiltX);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -174,7 +174,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PenTiltY(ref int penTiltY);
+    HRESULT get_PenTiltY(out int penTiltY);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -182,7 +182,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_TouchFlags(ref uint touchFlags);
+    HRESULT get_TouchFlags(out uint touchFlags);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -190,7 +190,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_TouchMask(ref uint touchMask);
+    HRESULT get_TouchMask(out uint touchMask);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -198,7 +198,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_TouchContact(ref RECT touchContact);
+    HRESULT get_TouchContact(out RECT touchContact);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -206,7 +206,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_TouchContactRaw(ref RECT touchContactRaw);
+    HRESULT get_TouchContactRaw(out RECT touchContactRaw);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -214,7 +214,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_TouchOrientation(ref uint touchOrientation);
+    HRESULT get_TouchOrientation(out uint touchOrientation);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -222,7 +222,7 @@ public partial interface ICoreWebView2PointerInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_TouchPressure(ref uint touchPressure);
+    HRESULT get_TouchPressure(out uint touchPressure);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

@@ -6,7 +6,7 @@ public partial interface ICoreWebView2FrameInfoCollectionIterator
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasCurrent(ref BOOL value);
+    HRESULT get_HasCurrent(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,5 +14,5 @@ public partial interface ICoreWebView2FrameInfoCollectionIterator
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT MoveNext(ref BOOL value);
+    HRESULT MoveNext(out BOOL value);
 }

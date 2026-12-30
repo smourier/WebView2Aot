@@ -6,7 +6,7 @@ public partial interface ICoreWebView2EnvironmentOptions7
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ChannelSearchKind(ref COREWEBVIEW2_CHANNEL_SEARCH_KIND value);
+    HRESULT get_ChannelSearchKind(out COREWEBVIEW2_CHANNEL_SEARCH_KIND value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,7 +14,7 @@ public partial interface ICoreWebView2EnvironmentOptions7
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ReleaseChannels(ref COREWEBVIEW2_RELEASE_CHANNELS value);
+    HRESULT get_ReleaseChannels(out COREWEBVIEW2_RELEASE_CHANNELS value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

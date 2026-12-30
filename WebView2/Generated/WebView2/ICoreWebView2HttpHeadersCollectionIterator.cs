@@ -10,9 +10,9 @@ public partial interface ICoreWebView2HttpHeadersCollectionIterator
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_HasCurrentHeader(ref BOOL hasCurrent);
+    HRESULT get_HasCurrentHeader(out BOOL hasCurrent);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT MoveNext(ref BOOL hasNext);
+    HRESULT MoveNext(out BOOL hasNext);
 }

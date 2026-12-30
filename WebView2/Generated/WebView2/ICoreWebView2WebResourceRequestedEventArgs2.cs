@@ -6,5 +6,5 @@ public partial interface ICoreWebView2WebResourceRequestedEventArgs2 : ICoreWebV
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_RequestedSourceKind(ref COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS value);
+    HRESULT get_RequestedSourceKind(out COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS value);
 }

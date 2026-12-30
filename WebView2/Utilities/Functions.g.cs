@@ -64,7 +64,7 @@ public static partial class Functions
     {
         string? versionInfo;
         using var browserExecutableFolderStr = new DirectN.Extensions.Utilities.Pwstr(browserExecutableFolder);
-        GetAvailableCoreWebView2BrowserVersionString(browserExecutableFolderStr, out PWSTR versionInfoNative).ThrowOnError();
+        GetAvailableCoreWebView2BrowserVersionString(browserExecutableFolderStr, out var versionInfoNative).ThrowOnError();
         versionInfo = versionInfoNative.ToStringAndDispose();
         return versionInfo;
     }
@@ -73,7 +73,7 @@ public static partial class Functions
     {
         string? versionInfo;
         using var browserExecutableFolderStr = new DirectN.Extensions.Utilities.Pwstr(browserExecutableFolder);
-        GetAvailableCoreWebView2BrowserVersionStringWithOptions(browserExecutableFolderStr, environmentOptions, out PWSTR versionInfoNative).ThrowOnError();
+        GetAvailableCoreWebView2BrowserVersionStringWithOptions(browserExecutableFolderStr, environmentOptions, out var versionInfoNative).ThrowOnError();
         versionInfo = versionInfoNative.ToStringAndDispose();
         return versionInfo;
     }

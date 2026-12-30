@@ -6,5 +6,5 @@ public partial interface ICoreWebView2NavigationStartingEventArgs3 : ICoreWebVie
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_NavigationKind(ref COREWEBVIEW2_NAVIGATION_KIND value);
+    HRESULT get_NavigationKind(out COREWEBVIEW2_NAVIGATION_KIND value);
 }

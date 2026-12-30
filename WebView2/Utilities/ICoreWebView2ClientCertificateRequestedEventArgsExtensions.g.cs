@@ -8,7 +8,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Host(out PWSTR value).ThrowOnError();
+                instance.get_Host(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,8 +34,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                int value = default;
-                instance.get_Port(ref value).ThrowOnError();
+                instance.get_Port(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -46,8 +45,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsProxy(ref value).ThrowOnError();
+                instance.get_IsProxy(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -58,7 +56,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_AllowedCertificateAuthorities(out ICoreWebView2StringCollection value).ThrowOnError();
+                instance.get_AllowedCertificateAuthorities(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2StringCollection>(value) : null;
             }
         }
@@ -69,7 +67,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_MutuallyTrustedCertificates(out ICoreWebView2ClientCertificateCollection value).ThrowOnError();
+                instance.get_MutuallyTrustedCertificates(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ClientCertificateCollection>(value) : null;
             }
         }
@@ -80,7 +78,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_SelectedCertificate(out ICoreWebView2ClientCertificate value).ThrowOnError();
+                instance.get_SelectedCertificate(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ClientCertificate>(value) : null;
             }
 
@@ -98,8 +96,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Cancel(ref value).ThrowOnError();
+                instance.get_Cancel(out var value).ThrowOnError();
                 return value;
             }
 
@@ -117,8 +114,7 @@ public static partial class ICoreWebView2ClientCertificateRequestedEventArgsExte
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Handled(ref value).ThrowOnError();
+                instance.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 

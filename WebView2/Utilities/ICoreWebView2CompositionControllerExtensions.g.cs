@@ -70,9 +70,7 @@ public static partial class ICoreWebView2CompositionControllerExtensions
             return default;
 
         COREWEBVIEW2_NON_CLIENT_REGION_KIND value;
-        COREWEBVIEW2_NON_CLIENT_REGION_KIND valueNative = default;
-        typed.GetNonClientRegionAtPoint(point, ref valueNative).ThrowOnError();
-        value = valueNative;
+        typed.GetNonClientRegionAtPoint(point, out value).ThrowOnError();
         return value;
     }
 
@@ -85,7 +83,7 @@ public static partial class ICoreWebView2CompositionControllerExtensions
             return default;
 
         IComObject<ICoreWebView2RegionRectCollectionView>? rects;
-        typed.QueryNonClientRegion(kind, out ICoreWebView2RegionRectCollectionView rectsNative).ThrowOnError();
+        typed.QueryNonClientRegion(kind, out var rectsNative).ThrowOnError();
         rects = rectsNative != null ? new ComObject<ICoreWebView2RegionRectCollectionView>(rectsNative) : null;
         return rects;
     }
@@ -120,7 +118,7 @@ public static partial class ICoreWebView2CompositionControllerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_RootVisualTarget(out IUnknown value).ThrowOnError();
+                instance.get_RootVisualTarget(out var value).ThrowOnError();
                 return value != null ? new ComObject<IUnknown>(value) : null;
             }
 
@@ -139,8 +137,7 @@ public static partial class ICoreWebView2CompositionControllerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                HCURSOR value = default;
-                instance.get_Cursor(ref value).ThrowOnError();
+                instance.get_Cursor(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -151,8 +148,7 @@ public static partial class ICoreWebView2CompositionControllerExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_SystemCursorId(ref value).ThrowOnError();
+                instance.get_SystemCursorId(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -167,7 +163,7 @@ public static partial class ICoreWebView2CompositionControllerExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2CompositionController2>(instance) is not { } typed)
                     return default;
 
-                typed.get_AutomationProvider(out IUnknown value).ThrowOnError();
+                typed.get_AutomationProvider(out var value).ThrowOnError();
                 return value != null ? new ComObject<IUnknown>(value) : null;
             }
         }

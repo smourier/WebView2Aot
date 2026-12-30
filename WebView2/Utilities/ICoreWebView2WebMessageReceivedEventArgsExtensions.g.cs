@@ -8,7 +8,7 @@ public static partial class ICoreWebView2WebMessageReceivedEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         string? value;
-        instance.TryGetWebMessageAsString(out PWSTR valueNative).ThrowOnError();
+        instance.TryGetWebMessageAsString(out var valueNative).ThrowOnError();
         value = valueNative.ToStringAndDispose();
         return value;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2WebMessageReceivedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Source(out PWSTR value).ThrowOnError();
+                instance.get_Source(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,7 +34,7 @@ public static partial class ICoreWebView2WebMessageReceivedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_WebMessageAsJson(out PWSTR value).ThrowOnError();
+                instance.get_WebMessageAsJson(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -49,7 +49,7 @@ public static partial class ICoreWebView2WebMessageReceivedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2WebMessageReceivedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                typed.get_AdditionalObjects(out ICoreWebView2ObjectCollectionView value).ThrowOnError();
+                typed.get_AdditionalObjects(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2ObjectCollectionView>(value) : null;
             }
         }

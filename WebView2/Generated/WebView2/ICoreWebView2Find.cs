@@ -6,11 +6,11 @@ public partial interface ICoreWebView2Find
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ActiveMatchIndex(ref int value);
+    HRESULT get_ActiveMatchIndex(out int value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_MatchCount(ref int value);
+    HRESULT get_MatchCount(out int value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

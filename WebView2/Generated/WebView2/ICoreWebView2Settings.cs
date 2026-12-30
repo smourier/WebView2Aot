@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Settings
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsScriptEnabled(ref BOOL isScriptEnabled);
+    HRESULT get_IsScriptEnabled(out BOOL isScriptEnabled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,7 +14,7 @@ public partial interface ICoreWebView2Settings
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsWebMessageEnabled(ref BOOL isWebMessageEnabled);
+    HRESULT get_IsWebMessageEnabled(out BOOL isWebMessageEnabled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -22,7 +22,7 @@ public partial interface ICoreWebView2Settings
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AreDefaultScriptDialogsEnabled(ref BOOL areDefaultScriptDialogsEnabled);
+    HRESULT get_AreDefaultScriptDialogsEnabled(out BOOL areDefaultScriptDialogsEnabled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -30,7 +30,7 @@ public partial interface ICoreWebView2Settings
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsStatusBarEnabled(ref BOOL isStatusBarEnabled);
+    HRESULT get_IsStatusBarEnabled(out BOOL isStatusBarEnabled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -38,7 +38,7 @@ public partial interface ICoreWebView2Settings
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AreDevToolsEnabled(ref BOOL areDevToolsEnabled);
+    HRESULT get_AreDevToolsEnabled(out BOOL areDevToolsEnabled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -46,7 +46,7 @@ public partial interface ICoreWebView2Settings
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AreDefaultContextMenusEnabled(ref BOOL enabled);
+    HRESULT get_AreDefaultContextMenusEnabled(out BOOL enabled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -54,7 +54,7 @@ public partial interface ICoreWebView2Settings
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_AreHostObjectsAllowed(ref BOOL allowed);
+    HRESULT get_AreHostObjectsAllowed(out BOOL allowed);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -62,7 +62,7 @@ public partial interface ICoreWebView2Settings
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsZoomControlEnabled(ref BOOL enabled);
+    HRESULT get_IsZoomControlEnabled(out BOOL enabled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -70,7 +70,7 @@ public partial interface ICoreWebView2Settings
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsBuiltInErrorPageEnabled(ref BOOL enabled);
+    HRESULT get_IsBuiltInErrorPageEnabled(out BOOL enabled);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

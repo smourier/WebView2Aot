@@ -11,7 +11,7 @@ public static partial class ICoreWebView2FileExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Path(out PWSTR value).ThrowOnError();
+                instance.get_Path(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }

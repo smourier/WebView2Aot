@@ -14,7 +14,7 @@ public partial interface ICoreWebView2_8 : ICoreWebView2_7
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsMuted(ref BOOL value);
+    HRESULT get_IsMuted(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -30,5 +30,5 @@ public partial interface ICoreWebView2_8 : ICoreWebView2_7
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsDocumentPlayingAudio(ref BOOL value);
+    HRESULT get_IsDocumentPlayingAudio(out BOOL value);
 }

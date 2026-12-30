@@ -6,11 +6,11 @@ public partial interface ICoreWebView2ProcessFailedEventArgs2 : ICoreWebView2Pro
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Reason(ref COREWEBVIEW2_PROCESS_FAILED_REASON reason);
+    HRESULT get_Reason(out COREWEBVIEW2_PROCESS_FAILED_REASON reason);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ExitCode(ref int exitCode);
+    HRESULT get_ExitCode(out int exitCode);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

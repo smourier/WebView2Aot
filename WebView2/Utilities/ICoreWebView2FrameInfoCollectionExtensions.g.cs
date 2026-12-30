@@ -8,7 +8,7 @@ public static partial class ICoreWebView2FrameInfoCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2FrameInfoCollectionIterator>? value;
-        instance.GetIterator(out ICoreWebView2FrameInfoCollectionIterator valueNative).ThrowOnError();
+        instance.GetIterator(out var valueNative).ThrowOnError();
         value = valueNative != null ? new ComObject<ICoreWebView2FrameInfoCollectionIterator>(valueNative) : null;
         return value;
     }

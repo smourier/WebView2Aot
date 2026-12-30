@@ -8,7 +8,7 @@ public static partial class ICoreWebView2DownloadStartingEventArgsExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2DownloadStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_DownloadOperation(out ICoreWebView2DownloadOperation value).ThrowOnError();
+                instance.get_DownloadOperation(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2DownloadOperation>(value) : null;
             }
         }
@@ -34,8 +34,7 @@ public static partial class ICoreWebView2DownloadStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Cancel(ref value).ThrowOnError();
+                instance.get_Cancel(out var value).ThrowOnError();
                 return value;
             }
 
@@ -53,7 +52,7 @@ public static partial class ICoreWebView2DownloadStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ResultFilePath(out PWSTR value).ThrowOnError();
+                instance.get_ResultFilePath(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -72,8 +71,7 @@ public static partial class ICoreWebView2DownloadStartingEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_Handled(ref value).ThrowOnError();
+                instance.get_Handled(out var value).ThrowOnError();
                 return value;
             }
 

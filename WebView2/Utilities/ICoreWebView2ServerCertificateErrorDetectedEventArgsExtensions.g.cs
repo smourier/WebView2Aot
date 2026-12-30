@@ -8,7 +8,7 @@ public static partial class ICoreWebView2ServerCertificateErrorDetectedEventArgs
         ArgumentNullException.ThrowIfNull(instance);
 
         IComObject<ICoreWebView2Deferral>? deferral;
-        instance.GetDeferral(out ICoreWebView2Deferral deferralNative).ThrowOnError();
+        instance.GetDeferral(out var deferralNative).ThrowOnError();
         deferral = deferralNative != null ? new ComObject<ICoreWebView2Deferral>(deferralNative) : null;
         return deferral;
     }
@@ -23,8 +23,7 @@ public static partial class ICoreWebView2ServerCertificateErrorDetectedEventArgs
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_WEB_ERROR_STATUS value = default;
-                instance.get_ErrorStatus(ref value).ThrowOnError();
+                instance.get_ErrorStatus(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -35,7 +34,7 @@ public static partial class ICoreWebView2ServerCertificateErrorDetectedEventArgs
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_RequestUri(out PWSTR value).ThrowOnError();
+                instance.get_RequestUri(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -46,7 +45,7 @@ public static partial class ICoreWebView2ServerCertificateErrorDetectedEventArgs
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ServerCertificate(out ICoreWebView2Certificate value).ThrowOnError();
+                instance.get_ServerCertificate(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2Certificate>(value) : null;
             }
         }
@@ -57,8 +56,7 @@ public static partial class ICoreWebView2ServerCertificateErrorDetectedEventArgs
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION value = default;
-                instance.get_Action(ref value).ThrowOnError();
+                instance.get_Action(out var value).ThrowOnError();
                 return value;
             }
 

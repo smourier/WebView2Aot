@@ -11,8 +11,7 @@ public static partial class ICoreWebView2EnvironmentOptions2Extensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ExclusiveUserDataFolderAccess(ref value).ThrowOnError();
+                instance.get_ExclusiveUserDataFolderAccess(out var value).ThrowOnError();
                 return value;
             }
 

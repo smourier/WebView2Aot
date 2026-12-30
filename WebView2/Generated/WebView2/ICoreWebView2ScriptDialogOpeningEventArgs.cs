@@ -10,7 +10,7 @@ public partial interface ICoreWebView2ScriptDialogOpeningEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Kind(ref COREWEBVIEW2_SCRIPT_DIALOG_KIND kind);
+    HRESULT get_Kind(out COREWEBVIEW2_SCRIPT_DIALOG_KIND kind);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

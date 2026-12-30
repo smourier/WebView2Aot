@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Settings8 : ICoreWebView2Settings7
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsReputationCheckingRequired(ref BOOL value);
+    HRESULT get_IsReputationCheckingRequired(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

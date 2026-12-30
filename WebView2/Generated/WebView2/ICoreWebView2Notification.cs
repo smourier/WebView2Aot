@@ -30,7 +30,7 @@ public partial interface ICoreWebView2Notification
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Direction(ref COREWEBVIEW2_TEXT_DIRECTION_KIND value);
+    HRESULT get_Direction(out COREWEBVIEW2_TEXT_DIRECTION_KIND value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -58,19 +58,19 @@ public partial interface ICoreWebView2Notification
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ShouldRenotify(ref BOOL value);
+    HRESULT get_ShouldRenotify(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_RequiresInteraction(ref BOOL value);
+    HRESULT get_RequiresInteraction(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsSilent(ref BOOL value);
+    HRESULT get_IsSilent(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Timestamp(ref double value);
+    HRESULT get_Timestamp(out double value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

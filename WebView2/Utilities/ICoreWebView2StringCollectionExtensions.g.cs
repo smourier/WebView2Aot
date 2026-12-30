@@ -8,7 +8,7 @@ public static partial class ICoreWebView2StringCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         string? value;
-        instance.GetValueAtIndex(index, out PWSTR valueNative).ThrowOnError();
+        instance.GetValueAtIndex(index, out var valueNative).ThrowOnError();
         value = valueNative.ToStringAndDispose();
         return value;
     }
@@ -18,11 +18,10 @@ public static partial class ICoreWebView2StringCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         var list = new List<string?>();
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            instance.GetValueAtIndex((uint)i, out PWSTR itemNative).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var itemNative).ThrowOnError();
             var item = itemNative.ToStringAndDispose();
             list.Add(item);
         }
@@ -35,11 +34,10 @@ public static partial class ICoreWebView2StringCollectionExtensions
         ArgumentNullException.ThrowIfNull(instance);
         ArgumentNullException.ThrowIfNull(action);
 
-        uint count = default;
-        instance.get_Count(ref count).ThrowOnError();
+        instance.get_Count(out var count).ThrowOnError();
         for (var i = 0; i < count; i++)
         {
-            instance.GetValueAtIndex((uint)i, out PWSTR itemNative).ThrowOnError();
+            instance.GetValueAtIndex((uint)i, out var itemNative).ThrowOnError();
             var item = itemNative.ToStringAndDispose();
             action(item);
         }
@@ -59,8 +57,7 @@ public static partial class ICoreWebView2StringCollectionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_Count(ref value).ThrowOnError();
+                instance.get_Count(out var value).ThrowOnError();
                 return value;
             }
         }

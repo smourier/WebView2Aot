@@ -6,5 +6,5 @@ public partial interface ICoreWebView2Frame5 : ICoreWebView2Frame4
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_FrameId(ref uint value);
+    HRESULT get_FrameId(out uint value);
 }

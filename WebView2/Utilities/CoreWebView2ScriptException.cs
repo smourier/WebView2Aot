@@ -36,12 +36,10 @@ public class CoreWebView2ScriptException : Exception
         if (error == null)
             return null;
 
-        uint lineNumber = 0;
-        error.get_LineNumber(ref lineNumber).ThrowOnError();
+        error.get_LineNumber(out var lineNumber).ThrowOnError();
         error.get_Message(out var message).ThrowOnError();
         error.get_Name(out var name).ThrowOnError();
-        uint columnNumber = 0;
-        error.get_ColumnNumber(ref columnNumber).ThrowOnError();
+        error.get_ColumnNumber(out var columnNumber).ThrowOnError();
         error.get_ToJson(out var json).ThrowOnError();
         var exception = new CoreWebView2ScriptException(
             message.ToString() ?? "Error",

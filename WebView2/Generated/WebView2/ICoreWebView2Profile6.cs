@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Profile6 : ICoreWebView2Profile5
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsPasswordAutosaveEnabled(ref BOOL value);
+    HRESULT get_IsPasswordAutosaveEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,7 +14,7 @@ public partial interface ICoreWebView2Profile6 : ICoreWebView2Profile5
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsGeneralAutofillEnabled(ref BOOL value);
+    HRESULT get_IsGeneralAutofillEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

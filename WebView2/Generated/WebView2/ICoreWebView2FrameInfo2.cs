@@ -10,9 +10,9 @@ public partial interface ICoreWebView2FrameInfo2 : ICoreWebView2FrameInfo
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_FrameId(ref uint id);
+    HRESULT get_FrameId(out uint id);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_FrameKind(ref COREWEBVIEW2_FRAME_KIND kind);
+    HRESULT get_FrameKind(out COREWEBVIEW2_FRAME_KIND kind);
 }

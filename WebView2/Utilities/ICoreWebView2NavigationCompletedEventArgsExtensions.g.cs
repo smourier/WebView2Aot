@@ -11,8 +11,7 @@ public static partial class ICoreWebView2NavigationCompletedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsSuccess(ref value).ThrowOnError();
+                instance.get_IsSuccess(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2NavigationCompletedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                COREWEBVIEW2_WEB_ERROR_STATUS value = default;
-                instance.get_WebErrorStatus(ref value).ThrowOnError();
+                instance.get_WebErrorStatus(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -35,8 +33,7 @@ public static partial class ICoreWebView2NavigationCompletedEventArgsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                ulong value = default;
-                instance.get_NavigationId(ref value).ThrowOnError();
+                instance.get_NavigationId(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -51,8 +48,7 @@ public static partial class ICoreWebView2NavigationCompletedEventArgsExtensions
                 if (WebView2Utilities.GetInterface<ICoreWebView2NavigationCompletedEventArgs2>(instance) is not { } typed)
                     return default;
 
-                int value = default;
-                typed.get_HttpStatusCode(ref value).ThrowOnError();
+                typed.get_HttpStatusCode(out var value).ThrowOnError();
                 return value;
             }
         }

@@ -10,11 +10,11 @@ public partial interface ICoreWebView2NavigationStartingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsUserInitiated(ref BOOL isUserInitiated);
+    HRESULT get_IsUserInitiated(out BOOL isUserInitiated);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsRedirected(ref BOOL isRedirected);
+    HRESULT get_IsRedirected(out BOOL isRedirected);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -22,7 +22,7 @@ public partial interface ICoreWebView2NavigationStartingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_Cancel(ref BOOL cancel);
+    HRESULT get_Cancel(out BOOL cancel);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -30,5 +30,5 @@ public partial interface ICoreWebView2NavigationStartingEventArgs
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_NavigationId(ref ulong navigationId);
+    HRESULT get_NavigationId(out ulong navigationId);
 }

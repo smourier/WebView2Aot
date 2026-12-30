@@ -11,8 +11,7 @@ public static partial class ICoreWebView2ScriptExceptionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_LineNumber(ref value).ThrowOnError();
+                instance.get_LineNumber(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -23,8 +22,7 @@ public static partial class ICoreWebView2ScriptExceptionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                uint value = default;
-                instance.get_ColumnNumber(ref value).ThrowOnError();
+                instance.get_ColumnNumber(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -35,7 +33,7 @@ public static partial class ICoreWebView2ScriptExceptionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Name(out PWSTR value).ThrowOnError();
+                instance.get_Name(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -46,7 +44,7 @@ public static partial class ICoreWebView2ScriptExceptionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Message(out PWSTR value).ThrowOnError();
+                instance.get_Message(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -57,7 +55,7 @@ public static partial class ICoreWebView2ScriptExceptionExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_ToJson(out PWSTR value).ThrowOnError();
+                instance.get_ToJson(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }

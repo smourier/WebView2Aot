@@ -27,7 +27,7 @@ public abstract class CoreWebView2ComObject
         return DirectN.Constants.S_OK;
     }
 
-    protected virtual HRESULT GetProperty<T>(ref T value, [CallerMemberName] string? name = null)
+    protected virtual HRESULT GetProperty<T>(out T value, [CallerMemberName] string? name = null)
     {
         name = NormalizePropertyName(name!);
         if (_properties.TryGetValue(name, out var obj) && obj is T t)

@@ -14,7 +14,7 @@ public partial interface ICoreWebView2_3 : ICoreWebView2_2
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsSuspended(ref BOOL isSuspended);
+    HRESULT get_IsSuspended(out BOOL isSuspended);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

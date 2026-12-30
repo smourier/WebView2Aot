@@ -8,7 +8,7 @@ public static partial class ICoreWebView2CertificateExtensions
         ArgumentNullException.ThrowIfNull(instance);
 
         string? pemEncodedData;
-        instance.ToPemEncoding(out PWSTR pemEncodedDataNative).ThrowOnError();
+        instance.ToPemEncoding(out var pemEncodedDataNative).ThrowOnError();
         pemEncodedData = pemEncodedDataNative.ToStringAndDispose();
         return pemEncodedData;
     }
@@ -23,7 +23,7 @@ public static partial class ICoreWebView2CertificateExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Subject(out PWSTR value).ThrowOnError();
+                instance.get_Subject(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -34,7 +34,7 @@ public static partial class ICoreWebView2CertificateExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_Issuer(out PWSTR value).ThrowOnError();
+                instance.get_Issuer(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -45,8 +45,7 @@ public static partial class ICoreWebView2CertificateExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_ValidFrom(ref value).ThrowOnError();
+                instance.get_ValidFrom(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -57,8 +56,7 @@ public static partial class ICoreWebView2CertificateExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                double value = default;
-                instance.get_ValidTo(ref value).ThrowOnError();
+                instance.get_ValidTo(out var value).ThrowOnError();
                 return value;
             }
         }
@@ -69,7 +67,7 @@ public static partial class ICoreWebView2CertificateExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_DerEncodedSerialNumber(out PWSTR value).ThrowOnError();
+                instance.get_DerEncodedSerialNumber(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -80,7 +78,7 @@ public static partial class ICoreWebView2CertificateExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_DisplayName(out PWSTR value).ThrowOnError();
+                instance.get_DisplayName(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
         }
@@ -91,7 +89,7 @@ public static partial class ICoreWebView2CertificateExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_PemEncodedIssuerCertificateChain(out ICoreWebView2StringCollection value).ThrowOnError();
+                instance.get_PemEncodedIssuerCertificateChain(out var value).ThrowOnError();
                 return value != null ? new ComObject<ICoreWebView2StringCollection>(value) : null;
             }
         }

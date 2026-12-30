@@ -11,7 +11,7 @@ public static partial class ICoreWebView2FindOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                instance.get_FindTerm(out PWSTR value).ThrowOnError();
+                instance.get_FindTerm(out var value).ThrowOnError();
                 return value.ToStringAndDispose();
             }
 
@@ -30,8 +30,7 @@ public static partial class ICoreWebView2FindOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_IsCaseSensitive(ref value).ThrowOnError();
+                instance.get_IsCaseSensitive(out var value).ThrowOnError();
                 return value;
             }
 
@@ -49,8 +48,7 @@ public static partial class ICoreWebView2FindOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldHighlightAllMatches(ref value).ThrowOnError();
+                instance.get_ShouldHighlightAllMatches(out var value).ThrowOnError();
                 return value;
             }
 
@@ -68,8 +66,7 @@ public static partial class ICoreWebView2FindOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_ShouldMatchWord(ref value).ThrowOnError();
+                instance.get_ShouldMatchWord(out var value).ThrowOnError();
                 return value;
             }
 
@@ -87,8 +84,7 @@ public static partial class ICoreWebView2FindOptionsExtensions
             {
                 ArgumentNullException.ThrowIfNull(instance);
 
-                var value = BOOL.FALSE;
-                instance.get_SuppressDefaultFindDialog(ref value).ThrowOnError();
+                instance.get_SuppressDefaultFindDialog(out var value).ThrowOnError();
                 return value;
             }
 

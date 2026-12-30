@@ -6,7 +6,7 @@ public partial interface ICoreWebView2Controller3 : ICoreWebView2Controller2
 {
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_RasterizationScale(ref double scale);
+    HRESULT get_RasterizationScale(out double scale);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -14,7 +14,7 @@ public partial interface ICoreWebView2Controller3 : ICoreWebView2Controller2
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_ShouldDetectMonitorScaleChanges(ref BOOL value);
+    HRESULT get_ShouldDetectMonitorScaleChanges(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -30,7 +30,7 @@ public partial interface ICoreWebView2Controller3 : ICoreWebView2Controller2
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_BoundsMode(ref COREWEBVIEW2_BOUNDS_MODE boundsMode);
+    HRESULT get_BoundsMode(out COREWEBVIEW2_BOUNDS_MODE boundsMode);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]

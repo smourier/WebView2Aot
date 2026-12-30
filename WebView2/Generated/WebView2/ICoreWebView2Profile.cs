@@ -10,7 +10,7 @@ public partial interface ICoreWebView2Profile
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_IsInPrivateModeEnabled(ref BOOL value);
+    HRESULT get_IsInPrivateModeEnabled(out BOOL value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
@@ -26,7 +26,7 @@ public partial interface ICoreWebView2Profile
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
-    HRESULT get_PreferredColorScheme(ref COREWEBVIEW2_PREFERRED_COLOR_SCHEME value);
+    HRESULT get_PreferredColorScheme(out COREWEBVIEW2_PREFERRED_COLOR_SCHEME value);
     
     [PreserveSig]
     [return: MarshalAs(UnmanagedType.Error)]
