@@ -6,7 +6,7 @@
 
 [assembly: AssemblyTitle("Markdown Viewer")]
 [assembly: AssemblyProduct("WebView2Aot")]
-[assembly: AssemblyCopyright("Copyright (C) 2025-2026 Simon Mourier. All rights reserved.")]
+[assembly: AssemblyCopyright("Copyright (C) 2025-2027 Simon Mourier. All rights reserved.")]
 [assembly: AssemblyCulture("")]
 [assembly: AssemblyDescription("Markdown Viewer")]
 [assembly: AssemblyCompany("Simon Mourier")]

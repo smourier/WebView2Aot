@@ -17,7 +17,7 @@
 		<PackageTags>.NET WebView2 WebView2Aot DirectComposition Interop AOT DirectN DirectNAot</PackageTags>
 		<RepositoryUrl>https://github.com/smourier/WebView2Aot</RepositoryUrl>
 		<Description>AOT-Compatible Windows WebView2 interop Code for .NET Core without any dependency on Winforms, WPF, WinUI, or other UI frameworks.</Description>
-		<Copyright>Copyright (C) 2025-2026 Simon Mourier. All rights reserved</Copyright>
+		<Copyright>Copyright (C) 2025-2027 Simon Mourier. All rights reserved</Copyright>
 		<PackageProjectUrl>https://github.com/smourier/WebView2Aot</PackageProjectUrl>
 		<PackageIcon>WebView2Aot.png</PackageIcon>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
